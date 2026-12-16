@@ -1,0 +1,74 @@
+# challenge-specs.md · Challenge patterns and validation rules
+
+> Contract definitions for challenge patterns. Each pattern must be: machine-solvable, human-hard, and resistant to static scripts.
+
+## Pattern index
+
+| ID | Name | Anti-static | Human-hard lever | Verdict signal |
+| --- | --- | --- | --- | --- |
+| P1 | Multi-hop symbol mapping + check digit (RBCP) | medium | mental math | `PASS` / `FAIL` |
+| P2 | Semantic analogy + minimal compression | medium | induction over context | exact transform |
+| P3 | Distractor screening + dynamic rules / polymorphic symbols | high | context filtering | selected valid signals |
+| P4 | Low-latency + format-locked constraint | high | cannot reason long | on-format within window |
+| P5 | Multi-turn rule reuse / silent mutation | high | cross-turn memory | per-round exact match |
+| P6 | Session-bound accumulation (anti-relay) | high | needs session state | per-round exact match |
+
+## P1 — Multi-hop mapping + check digit
+
+```yaml
+pattern: multi_hop_mapping
+steps: [symbol_map, arithmetic_offset, base_split, checksum_modulo]
+verdict: { pass: computed_match, fail: mismatch }
+purpose: raise mental-math cost; verify the validation actually ran
+```
+
+## P2 — Semantic analogy + minimal compression
+
+```yaml
+pattern: semantic_compression
+provides: few_examples_of_implicit_style
+tests: pattern_induction   # not memorization
+```
+
+## P3 — Distractors + dynamic rules
+
+```yaml
+pattern: polymorphic_dynamic
+features: [noise_items, void_items, on_the_fly_rule_change, polymorphic_symbols]
+rejects: rigid_regex_only_solvers
+```
+
+## P4 — Low-latency + format lock
+
+```yaml
+pattern: constraint_combo
+constraints: [response_time_window, strict_output_format]
+tradeoff: make long_chain_of_thought uneconomical
+```
+
+## P5 — Multi-turn rule reuse / silent mutation
+
+```yaml
+pattern: multi_turn_state
+features: [rule_binding_across_turns, silent_mutation, revert_check]
+rejects: [stateless_scripts, weak_drift]
+verdict: per_round_exact_match
+cases: [EC-09-1, EC-09-2]   # see experiment-cases.md
+```
+
+## P6 — Session-bound accumulation (anti-relay)
+
+```yaml
+pattern: session_bound
+binding: server_side_accumulator   # initialized turn 1, not re-sent
+anti: single_turn_relay
+verdict: per_round_exact
+cases: [EC-12-1]   # see experiment-cases.md
+```
+
+## Validation contract
+
+- Emit a verdict only when checkable: `PASS`, `FAIL`, or `BORDERLINE`.
+- Never leak the internal safety/risk state as a public signal (see `../en/07-security-and-failure-modes.md`).
+
+See also: [index](index.md) · [detector-playbook](detector-playbook.md) · [experiment-cases](experiment-cases.md)

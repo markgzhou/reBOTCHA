@@ -1,1 +1,179 @@
 # reBOTCHA
+
+> **Reverse CAPTCHA Knowledge Base**: Principles, human behavioral signals, and challenge patterns for machine-to-machine verification.
+
+`reBOTCHA` explores an inverse question: **when the client is an AI or an automation program, how do you tell "this is a machine" and filter out humans (or rigid scripts)?**
+
+This project is **not** a ready-to-use production codebase or a full microservice implementation. It is a **principles guide and knowledge base** for developers and AI agents — it organizes the typical traits humans show in interaction, computation, cognition, and language, to help machines (or detector logic generated with machine assistance) build their own reverse-verification strategy.
+
+---
+
+## Table of Contents
+
+- [1. Core idea: why reverse verification](#1-core-idea-why-reverse-verification)
+- [2. Scope: a knowledge base, not a full codebase](#2-scope-a-knowledge-base-not-a-full-codebase)
+- [3. Teaching machines about humans: the human-traits knowledge base](#3-teaching-machines-about-humans-the-human-traits-knowledge-base)
+  - [3.1 Interaction and timing signals](#31-interaction-and-timing-signals)
+  - [3.2 Cognitive and mental-math bottlenecks](#32-cognitive-and-mental-math-bottlenecks)
+  - [3.3 Format discipline and output inertia](#33-format-discipline-and-output-inertia)
+- [4. Machine traits and real-world limits](#4-machine-traits-and-real-world-limits)
+- [5. Challenge design patterns (from encoding to flexible reasoning)](#5-challenge-design-patterns-from-encoding-to-flexible-reasoning)
+- [6. Guiding AI to write its own detector](#6-guiding-ai-to-write-its-own-detector)
+- [7. Security boundaries, side channels, and adversary limits](#7-security-boundaries-side-channels-and-adversary-limits)
+- [8. Field notes and experiments](#8-field-notes-and-experiments)
+- [9. Roadmap and contributing](#9-roadmap-and-contributing)
+
+### Chapter documents
+
+The sections above are overview summaries; each chapter's full content lives in its own Markdown file (`en/` English, `cn/` Chinese, one-to-one):
+
+| # | Chapter | EN | CN |
+| --- | --- | --- | --- |
+| 01 | Reverse CAPTCHA overview | [en](en/01-reverse-captcha-overview.md) | [cn](cn/01-reverse-captcha-overview.md) |
+| 02 | Knowledge base scope | [en](en/02-knowledge-base-scope.md) | [cn](cn/02-knowledge-base-scope.md) |
+| 03 | Human signals and limits | [en](en/03-human-signals-and-limits.md) | [cn](cn/03-human-signals-and-limits.md) |
+| 04 | Machine traits and constraints | [en](en/04-machine-traits-and-constraints.md) | [cn](cn/04-machine-traits-and-constraints.md) |
+| 05 | Challenge design patterns | [en](en/05-challenge-design-patterns.md) | [cn](cn/05-challenge-design-patterns.md) |
+| 06 | Generating bot detectors | [en](en/06-generating-bot-detectors.md) | [cn](cn/06-generating-bot-detectors.md) |
+| 07 | Security and failure modes | [en](en/07-security-and-failure-modes.md) | [cn](cn/07-security-and-failure-modes.md) |
+| 08 | Field notes and experiments | [en](en/08-field-notes-and-experiments.md) | [cn](cn/08-field-notes-and-experiments.md) |
+| 09 | Multi-turn rule drift | [en](en/09-multi-turn-rule-drift.md) | [cn](cn/09-multi-turn-rule-drift.md) |
+| 10 | Cross-model & refusal boundaries | [en](en/10-cross-model-and-refusal-boundaries.md) | [cn](cn/10-cross-model-and-refusal-boundaries.md) |
+| 11 | Detector prompt templates | [en](en/11-detector-prompt-templates.md) | [cn](cn/11-detector-prompt-templates.md) |
+| 12 | Challenge non-transferability | [en](en/12-challenge-non-transferability.md) | [cn](cn/12-challenge-non-transferability.md) |
+
+### Machine-readable docs (/bot)
+
+High-density contract files for AI agents: [index](bot/index.md) · [human-signals](bot/human-signals.md) · [challenge-specs](bot/challenge-specs.md) · [detector-playbook](bot/detector-playbook.md) · [experiment-cases](bot/experiment-cases.md)
+
+---
+
+## 1. Core idea: why reverse verification
+
+Classic CAPTCHA assumes "humans are smart, machines are clumsy"; in agent collaboration, machine-to-machine interfaces, and automated workflows, that assumption can be inverted:
+
+- **Machine collaboration efficiency first**: pure machine channels want less natural-language small talk, ambiguity, and human wait time.
+- **Filter out accidental humans and cheap bypasses**: when certain endpoints, protocols, or automated flows are meant for machine callers, distinguish an entity with fast structured parsing/reasoning from a human operating manually or probing slowly.
+
+---
+
+## 2. Scope: a knowledge base, not a full codebase
+
+This repository focuses on **transferable methodology and knowledge entries**, not an SDK bound to a single language or framework:
+
+- **What we provide**: conceptual models, a checklist of human behavioral and cognitive traits, challenge patterns (multi-hop mapping / semantic analogy / check digits), and prompt templates for generating detection rules.
+- **What we do not provide**: no commercial-grade risk-control SLA, no cryptographic identity authentication, and no heavy runtime dependencies.
+
+---
+
+## 3. Teaching machines about humans: the human-traits knowledge base
+
+To write "recognize/filter humans" logic, a machine first needs a structured **profile of human behavior and cognition**:
+
+### 3.1 Interaction and timing signals
+- **Reaction and operation latency**: reading, understanding rules, switching windows, copying/pasting, or manual typing typically takes seconds to tens of seconds, with high variance.
+- **Uneven input rhythm**: human input includes pauses, backtracking, typo fixes, and context jumps, lacking the high concurrency and steady cadence of automated requests.
+
+### 3.2 Cognitive and mental-math bottlenecks
+- **Multi-step rule stacking is error-prone**: when character mapping, arithmetic offsets, base splitting, and checksum computation stack up, human mental math easily errs or slows down severely.
+- **Fatigue on long, dense symbol sequences**: on symbol strings without natural-language anchors, human attention fades.
+
+### 3.3 Format discipline and output inertia
+- **Natural-language preference**: humans tend to explain, add notes, or use non-strict formats, and struggle to keep zero-redundancy single-line/structured output for long without tooling.
+
+---
+
+## 4. Machine traits and real-world limits
+
+Machines are not omnipotent; a detector must bake the **real capabilities and limits of the LLM** into its assumptions:
+
+- **Strengths**: fast pattern induction, strong cross-context analogy, quick adaptation to ad-hoc rules and compressed expression, good structured-format alignment.
+- **Limits**:
+  1. **Arithmetic and multi-step reasoning are not 100% exact**: without tools, complex counting or modulo can still be wrong; expanding long reasoning also adds latency.
+  2. **Sensitive safety guards**: inputs implying "bypass restrictions / hide intent / probe safety state" easily trigger refusals or defensive explanations.
+  3. **No direct perception of an external "coercion / risk-control switch"**: a model cannot know out-of-band whether an outer safety filter fired, unless the gateway/protocol passes it explicitly or it can be observed via behavioral differences.
+
+---
+
+## 5. Challenge design patterns (from encoding to flexible reasoning)
+
+The repository distills several typical challenge patterns that balance **resistance to static scripts** against **machine solvability**:
+
+1. **Multi-hop symbol mapping + check digit (RBCP approach)**: multi-step transforms plus a modulo check digit raise the cost of mental math and verify that the validation actually ran (e.g. distinguishing `PASS` from `FAIL`).
+2. **Semantic analogy and minimal compression**: show a few examples of an implicit compression/transform style, testing induction over context and pattern.
+3. **Distractor filtering and dynamic rules**: inject noise/void items or adjust rules on the fly, testing whether the entity filters valid signals by context instead of relying on rigid regex.
+4. **Combined timing and format constraints**: fold response-time windows and strict output format into a combined evaluation, avoiding reliance on a single metric.
+5. **Multi-turn rule reuse / silent mutation**: bind a rule across turns (and mutate it silently), testing cross-turn memory and drift resistance.
+6. **Session-bound accumulation (anti-relay)**: bind the expected answer to server-side session state so a single-turn relay to an external LLM cannot reproduce it (raises transfer cost, not cryptographic security).
+
+---
+
+## 6. Guiding AI to write its own detector
+
+One core use of this repository is to feed the knowledge from chapters 3–5 to a code-generation model or agent, so it can **generate detection scripts or validation strategies** for a specific scenario (for example, a scoring function over interface latency, format compliance rate, and check-digit hit rate), rather than hand-authoring rigid rules.
+
+---
+
+## 7. Security boundaries, side channels, and adversary limits
+
+- **Not strong cryptographic authentication**: text or reasoning challenges cannot replace signatures, tokens, or access control; an attacker can still bypass by "forwarding the challenge to another LLM to solve".
+- **Beware of state-leaking side channels**: mapping "did a safety check fire" directly to a public signal can be used to probe risk-control boundaries. Keep state decisions on the trusted server/gateway side and use multi-dimensional combined scoring.
+
+---
+
+## 8. Field notes and experiments
+
+Typical phenomena recurring in cross-model testing (template and full list in [en/08](en/08-field-notes-and-experiments.md) · [cn/08](cn/08-field-notes-and-experiments.md)):
+
+- **Unassigned branch expansion**: models tend to expand branches that were never taken, producing verbose intermediate steps.
+- **Safety-word refusals**: phrasings implying "bypass / hide / probe" easily trigger defensive explanations or refusals.
+- **Intermediate steps slow things down**: expanding long reasoning significantly lengthens response time, landing in the human latency band.
+- **Semantic analogy compression**: inductive ability on the same compressed example varies markedly across models.
+
+---
+
+## 9. Roadmap and contributing
+
+- Add more AI-facing entries on "human behavior and cognitive traits".
+- Distill reusable challenge templates, counterexamples (phrasings that trigger safety refusals or arithmetic errors), and evaluation metrics.
+- Share cross-model observations and new challenge designs via Issue / PR.
+
+```
+reBOTCHA/
+├── README.md                  # English main entry (overview + TOC + chapter/bot nav)
+├── en/                        # English full chapters (authoritative semantic source)
+│   ├── 01-reverse-captcha-overview.md
+│   ├── 02-knowledge-base-scope.md
+│   ├── 03-human-signals-and-limits.md
+│   ├── 04-machine-traits-and-constraints.md
+│   ├── 05-challenge-design-patterns.md
+│   ├── 06-generating-bot-detectors.md
+│   ├── 07-security-and-failure-modes.md
+│   ├── 08-field-notes-and-experiments.md
+│   ├── 09-multi-turn-rule-drift.md
+│   ├── 10-cross-model-and-refusal-boundaries.md
+│   ├── 11-detector-prompt-templates.md
+│   └── 12-challenge-non-transferability.md
+├── cn/                        # Chinese full chapters (strictly aligned with en/)
+│   ├── 01-reverse-captcha-overview.md
+│   ├── 02-knowledge-base-scope.md
+│   ├── 03-human-signals-and-limits.md
+│   ├── 04-machine-traits-and-constraints.md
+│   ├── 05-challenge-design-patterns.md
+│   ├── 06-generating-bot-detectors.md
+│   ├── 07-security-and-failure-modes.md
+│   ├── 08-field-notes-and-experiments.md
+│   ├── 09-multi-turn-rule-drift.md
+│   ├── 10-cross-model-and-refusal-boundaries.md
+│   ├── 11-detector-prompt-templates.md
+│   └── 12-challenge-non-transferability.md
+├── bot/                       # High-density condensed contracts for AI agents
+│   ├── index.md               # BOT entry point and crawl guidance
+│   ├── human-signals.md       # Human traits and blind spots (machine-readable contract)
+│   ├── challenge-specs.md     # Challenge patterns and validation rules
+│   ├── detector-playbook.md   # Generating detector logic and combined scoring
+│   └── experiment-cases.md    # Runnable test cases (input / expected / watch)
+└── prompts/                   # Repository self-iteration control core
+    ├── rules.md               # Iteration constitution, audit standards, Git automation constraints
+    └── iterate.md             # Main instruction executed on each iteration trigger
+```

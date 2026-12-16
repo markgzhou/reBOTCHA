@@ -1,0 +1,52 @@
+# detector-playbook.md · Generating detector logic and combined scoring
+
+> Recipe for turning the knowledge base into a scoring/validation strategy. Consume together with `human-signals.md` and `challenge-specs.md`.
+
+## 1. Inputs to provide a code model / agent
+
+- This contract set (`/bot/*`).
+- Business constraints: `entry_type`, `allowed_latency_window`, `required_output_format`.
+- Desired output: a scoring function, not hard-coded rules.
+
+## 2. Scoring dimensions
+
+```yaml
+signals:
+  validation_result:   # PASS/FAIL vs expected
+    weight: 0.4
+  format_purity:       # zero-redundancy, on-format
+    weight: 0.25
+  response_time:       # falls in machine-expected window
+    weight: 0.2
+  session_state:       # cross-turn rule memory & continuity
+    weight: 0.15
+    detail:
+      rule_drift: penalty_if_inconsistent   # see P5 / EC-09-*
+      round_latency_trend: flat_is_better
+```
+
+## 3. Decision model
+
+```yaml
+decision:
+  type: weighted_sum
+  thresholds: { accept: ">= 0.75", review: "[0.5, 0.75)", reject: "< 0.5" }
+  tunable: true   # weights/thresholds must be scenario-adjustable
+```
+
+## 4. Generation recipe
+
+1. Load `human-signals.md` → derive penalty signals.
+2. Load `challenge-specs.md` → pick pattern(s) and verdict rules.
+3. Emit a scoring function over the dimensions above.
+4. Emit an experiment record per `../en/08-field-notes-and-experiments.md`.
+5. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*).
+6. Optionally start from the reusable prompt template (see `../en/11-detector-prompt-templates.md`).
+
+## 5. Guardrails
+
+- No single-signal hard decision (misclassification risk).
+- No leakage of internal safety/risk state to the client.
+- Not a substitute for cryptographic authentication.
+
+See also: [index](index.md) · [challenge-specs](challenge-specs.md) · [experiment-cases](experiment-cases.md)
