@@ -100,6 +100,32 @@ review_path:
   fixtures: [EC-20-1, EC-20-2]
 ```
 
+## 3.7 Trap-token design (FP budget)
+
+```yaml
+trap_token:
+  fp_budget: "FP/session = p_s / T; choose T >= K*p_s/eps_c"   # p_s = measured stray-suffix rate
+  token_space: "prefer 2 hex chars (T=256): 25.6x fewer FPs than 1 digit at zero relay cost"
+  collision_check: "never derive the token from the same residue class as a visible checksum (mod10 token vs mod5 checksum -> 50% false hits, EC-21-2)"
+  format: "disjoint alphabet (letters vs digits) + end-anchored exact match"
+  fixtures: [EC-21-1, EC-21-2]
+  note: "token design bounds the FP rate, not the relay catch rate; a token nonce adds no replay protection"
+```
+
+## 3.8 Escalation ladder (probe + full tier)
+
+```yaml
+escalation_ladder:
+  probe: {rounds: 1, cost: c1}
+  flow: "accept if s1 >= theta_a; escalate if theta_e <= s1 < theta_a; reject if s1 < theta_e"
+  thresholds: {theta_a: "above the full-tier accept threshold (single-round noise)", theta_e: "below the tier reject band"}
+  cost: "E = c1 + (pi*e_r + (1-pi)*e_m)*c2"
+  sweep_result: "ch17 fixture, c1=1 c2=6: cost scenario A prefers L4(0.80/0.65) = 135; scenario B prefers L2(0.75/0.50) = 36"
+  warning: "e_m > e_r -> probe misconfigured (taxes machines); healthy ladder has e_r > e_m"
+  cap: "pre-stage only; RP-1 two-batch cap unchanged (ch20)"
+  fixtures: [EC-22-1, EC-22-2]
+```
+
 ## 3.3 Threshold selection (asymmetric error costs)
 
 ```yaml
@@ -119,7 +145,7 @@ threshold_selection:
 3. Calibrate the `response_time` window from a trusted machine baseline (see `../en/14-latency-window-calibration.md`).
 4. Emit a scoring function over the dimensions above.
 5. Emit an experiment record per `../en/08-field-notes-and-experiments.md`.
-6. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*, EC-13-*, EC-14-*, EC-15-*, EC-16-*, EC-17-*, EC-18-*, EC-19-*, EC-20-*).
+6. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*, EC-13-*, EC-14-*, EC-15-*, EC-16-*, EC-17-*, EC-18-*, EC-19-*, EC-20-*, EC-21-*, EC-22-*).
 7. Optionally start from the reusable prompt template (see `../en/11-detector-prompt-templates.md`).
 
 ## 5. Guardrails

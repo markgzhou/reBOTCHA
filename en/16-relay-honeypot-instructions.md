@@ -16,7 +16,7 @@
 ## 16.2 Trap design recipe
 
 1. **Computed token, not a constant**: the trap must require a computation over the answer, e.g. "append `-` followed by (digit sum of your answer) mod 10". A human who copy-pastes the hidden text verbatim still cannot produce the token; only an entity that *computes* it hits the trap. This suppresses paste-only false positives.
-2. **Fresh per session**: because the token derives from the answer, new challenge values automatically produce new tokens — no static token to memorize or share (chapter 12 non-transferability).
+2. **Fresh per session**: because the token derives from the answer, new challenge values automatically produce new tokens — no static token to memorize or share (chapter 12 non-transferability). *Token design and its false-positive budget (stray suffixes, checksum collision): chapter 21.*
 3. **Scoring integration (no new hard oracle)**: a confirmed trap hit zeroes **two** existing dimensions — `validation_result` (the visible protocol was not followed) and `format_purity` (unrequested token appended). With weights 0.4/0.25/0.2/0.15 the maximum remaining score is 0.2 + 0.15 = **0.35 < 0.50**, so a hit round lands in reject by combination, not by a dedicated single-signal rule.
 4. **Tunable soft variant**: deployments with accessibility concerns (screen readers may vocalize hidden text) can downgrade a hit to zeroing `validation_result` only; the maximum score is then 0.25 + 0.2 + 0.15 = **0.60**, i.e. review instead of reject. Keep this choice scenario-tunable like all playbook thresholds.
 5. **Aggregation tie-in**: a hit round contributes its low score (e.g. 0.25) to the three-round median/count rule of chapter 15; a single transient hit does not bypass the aggregation logic.

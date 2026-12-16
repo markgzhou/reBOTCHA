@@ -59,6 +59,7 @@ Verification points:
 - **Combine with session binding (chapter 12)**: when the expected answer also depends on `acc`, a replayed single-turn answer fails even on a repeated instance.
 - **Non-uniform draws shrink the budget**: if some instances are likelier than others, the effective space is smaller than `S` (collision probability `Σ p_i²` replaces `1/S`); keep draws uniform.
 - **Adaptive attackers**: this model is non-adaptive; it does not cover an attacker who steers the server toward repeats.
+- **Trap tokens do not change this budget**: a replayed visible answer passes regardless of token design; token nonces and false-positive budgets belong to chapter 21, not to replay resistance.
 
 ---
 

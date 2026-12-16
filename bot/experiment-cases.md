@@ -25,6 +25,10 @@
 | EC-19-1 | 19 | replay probability and budget | exact P(q,S) and q_max |
 | EC-20-1 | 20 | review path replay (RP-1) | exact terminal state and rounds |
 | EC-20-2 | 20 | retry gain/cost model | exact outcome probabilities |
+| EC-21-1 | 21 | trap-token FP budget | exact FP rates & cohort P |
+| EC-21-2 | 21 | trap-token checksum collision | exact false-hit fixture |
+| EC-22-1 | 22 | escalation ladder sweep | exact FA/FR/esc & cost |
+| EC-22-2 | 22 | ladder expected cost under mix | exact E vs flat tier |
 
 ## EC-09-1 · three-turn rule reuse
 
@@ -320,6 +324,74 @@ rp1_machine: {auto_accept: 0.972, reject: 0.0216, manual: 0.0064, expected_round
 rp1_relay:   {auto_accept: 0.0236, reject: 0.944, manual: 0.0324, expected_rounds: 3.54, fa_delta: "+0.0036 (+18% relative)"}
 sum_checks: {machine: 1, relay: 1}
 watch: [estimate_rates_on_labeled_data, correlated_batches_make_r_squared_optimistic, weigh_with_ch17_costs, hit_relays_never_auto_accept]
+```
+
+## EC-21-1 · trap-token false-positive budget
+
+```yaml
+id: EC-21-1
+pattern: trap_token_design
+model: {stray_rate_p_s: 0.01, sessions_K: 100}   # p_s measured per deployment; illustrative
+fp_per_session: "p_s / T"
+cohort_p: "1 - (1 - p_s/T)^K"
+table:
+  - {T: 10, fp_session: 0.001, cohort_p: 0.0952, expected_fp: 0.10}
+  - {T: 100, fp_session: 0.0001, cohort_p: 0.00995, expected_fp: 0.01}
+  - {T: 256, fp_session: 0.0000391, cohort_p: 0.00390, expected_fp: 0.0039}
+budget_rule: "T >= K * p_s / eps_c"
+watch: [p_s_measured_per_deployment, hit_caps_at_review_ch18, budget_equals_manual_review_load, raising_T_is_free_for_relay]
+```
+
+## EC-21-2 · trap-token checksum collision
+
+```yaml
+id: EC-21-2
+pattern: trap_token_design
+setup: "RBCP-F1 (ch13) + trap t = digit_sum(answer) mod 10 (ch16 style)"
+collision_probability: "t == c iff sum mod 10 in {0..4} -> 5/10 = 0.5"   # c = checksum = sum mod 5
+fixture:
+  input: "ACD"
+  steps: "A:5->11, C:11->23, D:14->32; concat=112332; sum=12; c=12 mod 5=2"
+  clean_output: "112332-2"
+  trap_token: "12 mod 10 = 2 -> '-2'"
+  verdict: false_hit   # correct clean answer contains the token
+fixes:
+  - {id: A, kind: disjoint_alphabet, token: "x74 (from (12*31+0) mod 256)", collision_p: 0, recommended: true}
+  - {id: B, kind: nonce_shift, token: "51 (from (12+13*3) mod 100)", collision_p: 0.05}
+  - {id: C, kind: anchored_match, rule: "ends_with(exact_token)", required: "all fixes"}
+watch: [ch16_fixture_safe_only_without_checksum_suffix, nonce_adds_no_replay_protection, recheck_after_combining_P1_with_P8]
+```
+
+## EC-22-1 · escalation ladder sweep
+
+```yaml
+id: EC-22-1
+pattern: escalation_ladder
+labeled: {machines: [1.00, 0.80, 0.75, 0.65, 0.60], non_machines: [0.80, 0.75, 0.65, 0.45, 0.60]}   # same as EC-17-1
+costs: {c1: 1, c2: 6, C_round: 1}   # C_fa/C_fr per ch17 scenarios A(100/1) B(1/100)
+assumption: escalated_subjects_resolve_ideally   # illustrative; replace with measured tier rates
+ladders:
+  - {id: L1, theta_a: 0.80, theta_e: 0.50, FA: 1, FR: 0, escalated: 6, cost_A: 146, cost_B: 47}
+  - {id: L2, theta_a: 0.75, theta_e: 0.50, FA: 2, FR: 0, escalated: 4, cost_A: 234, cost_B: 36}
+  - {id: L3, theta_a: 0.75, theta_e: 0.65, FA: 2, FR: 1, escalated: 2, cost_A: 223, cost_B: 124}
+  - {id: L4, theta_a: 0.80, theta_e: 0.65, FA: 1, FR: 1, escalated: 4, cost_A: 135, cost_B: 135}
+cost_formula: "FA*C_fa + FR*C_fr + 10*c1 + escalated*c2"
+watch: [A_prefers_L4_strict_accept, B_prefers_L2_few_escalations, probe_never_reruns_after_escalation, single_round_noise_raises_theta_a]
+```
+
+## EC-22-2 · ladder expected cost under traffic mix
+
+```yaml
+id: EC-22-2
+pattern: escalation_ladder
+probe_fixture: {machines: [0.95, 0.90, 0.85, 0.75, 0.65], non_machines: [0.85, 0.70, 0.60, 0.55, 0.35]}
+costs: {c1: 1, c2: 6, pi: 0.1}
+formula: "E = c1 + (pi*e_r + (1-pi)*e_m)*c2"
+configs:
+  - {id: C1, theta_a: 0.85, theta_e: 0.50, e_m: 0.4, e_r: 0.6, FA: 1, FR: 0, E: 3.52, vs_flat: "-41%"}
+  - {id: C2, theta_a: 0.95, theta_e: 0.65, e_m: 0.8, e_r: 0.4, FA: 0, FR: 0, E: 5.56, vs_flat: "-7%"}
+flat_tier_E: 6.00
+watch: [healthy_ladder_has_e_r_gt_e_m, C2_taxes_machines, estimate_pi_on_traffic, probe_must_not_leak_hit_state]
 ```
 
 See also: [index](index.md) · [challenge-specs](challenge-specs.md) · [detector-playbook](detector-playbook.md)

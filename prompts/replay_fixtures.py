@@ -102,6 +102,52 @@ def check_numbers_iter7():
         got = (a + r*a, j + r*j, r*r, 3 + 3*r); assert got == exp and sum(got[:3]) == 1
     assert (F('0.0216') + F('0.0064'), F('0.0236') - F('0.02'), (F('0.0236') - F('0.02'))/F('0.02')) == (F('0.028'), F('0.0036'), F('0.18'))
 
+def check_numbers_iter8():
+    """Added iter #8 (deepseek-v4-pro): ch21 trap-token FP budget & checksum collision, ch22 escalation ladder."""
+    # ch21 EC-21-1 stray-suffix FP budget: FP/session = p_s/T; cohort P = 1-(1-p_s/T)^K
+    ps, K = F(1, 100), 100
+    res = {T: (ps / T, 1 - (1 - ps / T) ** K) for T in (10, 100, 256)}
+    assert res[10][0] == F(1, 1000) and res[100][0] == F(1, 10000) and res[256][0] == F(1, 25600)
+    assert abs(float(res[10][1]) - 0.095208) < 1e-6
+    assert abs(float(res[100][1]) - 0.009950) < 1e-5
+    assert abs(float(res[256][1]) - 0.003899) < 1e-5
+    assert abs(float(K * res[256][0]) - 0.00390625) < 1e-12
+    # ch21 EC-21-2 residue collision: t = sum mod 10 vs checksum c = sum mod 5
+    def rbcp(s):
+        d = []
+        for ch in s:
+            x = 3*{'A': 1, 'B': 2, 'C': 3, 'D': 4}[ch] + 2; d += [x // 4, x % 4]
+        return ''.join(map(str, d)) + '-' + str(sum(d) % 5)
+    assert rbcp('ACD') == '112332-2'      # sum = 12; c = 2; t = 2 -> token '-2' inside the clean output
+    assert all((s % 10) == (s % 5) for s in range(5)) and all((s % 10) != (s % 5) for s in range(5, 10))  # P = 5/10
+    assert (12*31 + 0) % 256 == 116 and format(116, '02x') == '74'      # fix A: disjoint-alphabet token 'x74'
+    assert (12 + 13*3) % 100 == 51                                       # fix B: nonce-shift token '51'
+    assert len({(12 + 13*n) % 100 for n in range(100)}) == 100           # gcd(13,100)=1 -> uniform -> P = 5/100
+    # ch22 EC-22-1 ladder sweep over the ch17 labeled fixture
+    M = [F(str(x)) for x in (1.00, .80, .75, .65, .60)]
+    N = [F(str(x)) for x in (.80, .75, .65, .45, .60)]
+    def ladder(ta, te):
+        fa = sum(1 for x in N if x >= ta); fr = sum(1 for x in M if x < te)
+        esc = sum(1 for x in M if te <= x < ta) + sum(1 for x in N if te <= x < ta)
+        return fa, fr, esc
+    exp = {'L1': ((F('0.80'), F('0.50')), (1, 0, 6), (146, 47)),
+           'L2': ((F('0.75'), F('0.50')), (2, 0, 4), (234, 36)),
+           'L3': ((F('0.75'), F('0.65')), (2, 1, 2), (223, 124)),
+           'L4': ((F('0.80'), F('0.65')), (1, 1, 4), (135, 135))}
+    for k, ((ta, te), (fa, fr, esc), (cA, cB)) in exp.items():
+        assert ladder(ta, te) == (fa, fr, esc), k
+        assert fa*100 + fr*1 + 10 + esc*6 == cA and fa*1 + fr*100 + 10 + esc*6 == cB, k
+    # ch22 EC-22-2 expected cost under a traffic mix
+    Mp = [F(str(x)) for x in (.95, .90, .85, .75, .65)]
+    Np = [F(str(x)) for x in (.85, .70, .60, .55, .35)]
+    def rates(ta, te):
+        fa = sum(1 for x in Np if x >= ta); fr = sum(1 for x in Mp if x < te)
+        return F(sum(1 for x in Mp if te <= x < ta), 5), F(sum(1 for x in Np if te <= x < ta), 5), fa, fr
+    assert rates(F('0.85'), F('0.50')) == (F(2, 5), F(3, 5), 1, 0)
+    assert rates(F('0.95'), F('0.65')) == (F(4, 5), F(2, 5), 0, 0)
+    E = lambda em, er: 1 + (F(1, 10)*er + F(9, 10)*em)*6
+    assert E(F(2, 5), F(3, 5)) == F(88, 25) and E(F(4, 5), F(2, 5)) == F(139, 25)   # 3.52 and 5.56 vs flat 6.00
+
 def check_case_index():
     txt = open('bot/experiment-cases.md', encoding='utf-8').read()
     idx = set(re.findall(r'^\| (EC-\d\d-\d+[a-z]?) \|', txt, re.M)); heads = set(re.findall(r'^## (EC-\d\d-\d+[a-z]?) ', txt, re.M))
@@ -134,4 +180,4 @@ def check_structure():
             assert f'../{other}/{f}' in txt, f'{lang}/{f} lacks link to {other} mirror'
 
 if __name__ == '__main__':
-    check_numbers(); check_numbers_iter7(); check_structure(); check_case_index(); print('ALL PASS')
+    check_numbers(); check_numbers_iter7(); check_numbers_iter8(); check_structure(); check_case_index(); print('ALL PASS')

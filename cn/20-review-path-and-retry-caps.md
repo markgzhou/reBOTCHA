@@ -2,7 +2,7 @@
 
 > `review` 不能是死胡同，也不能是无限重试循环。带粘性蜜罐记忆的有上限第二批次，能自动解决大多数机器，同时只给中继多一次尝试机会。
 
-[← 上一章：重放预算与挑战实例空间](19-replay-budget-and-instance-space.md) · [返回总览](../README.md) · [English](../en/20-review-path-and-retry-caps.md)
+[← 上一章：重放预算与挑战实例空间](19-replay-budget-and-instance-space.md) · [返回总览](../README.md) · [English](../en/20-review-path-and-retry-caps.md) · [下一章：陷阱令牌设计 →](21-trap-token-design.md)
 
 ---
 
@@ -83,4 +83,4 @@
 - 演示数字：机器自动接受 0.90 → 0.972；中继自动接受 0.02 → 0.0236。
 - 重试以误拒绝换误接受；不构成绝对安全承诺。
 
-[← 上一章：重放预算与挑战实例空间](19-replay-budget-and-instance-space.md) · [返回总览](../README.md) · [English](../en/20-review-path-and-retry-caps.md)
+[← 上一章：重放预算与挑战实例空间](19-replay-budget-and-instance-space.md) · [返回总览](../README.md) · [English](../en/20-review-path-and-retry-caps.md) · [下一章：陷阱令牌设计 →](21-trap-token-design.md)

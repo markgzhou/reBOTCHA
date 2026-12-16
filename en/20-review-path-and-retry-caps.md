@@ -2,7 +2,7 @@
 
 > `review` must not be a dead end or an unlimited retry loop. A capped second batch with sticky honeypot memory resolves most machines automatically while giving relays only one extra attempt.
 
-[← Previous: Replay budget and instance space](19-replay-budget-and-instance-space.md) · [Back to overview](../README.md) · [中文](../cn/20-review-path-and-retry-caps.md)
+[← Previous: Replay budget and instance space](19-replay-budget-and-instance-space.md) · [Back to overview](../README.md) · [中文](../cn/20-review-path-and-retry-caps.md) · [Next: Trap-token design →](21-trap-token-design.md)
 
 ---
 
@@ -83,4 +83,4 @@ Checks: machine row sums to 0.972 + 0.0216 + 0.0064 = 1; relay row sums to 0.023
 - Illustrative numbers: machine auto-accept 0.90 → 0.972; relay auto-accept 0.02 → 0.0236.
 - The retry trades false rejects for false accepts; no absolute-security claim.
 
-[← Previous: Replay budget and instance space](19-replay-budget-and-instance-space.md) · [Back to overview](../README.md) · [中文](../cn/20-review-path-and-retry-caps.md)
+[← Previous: Replay budget and instance space](19-replay-budget-and-instance-space.md) · [Back to overview](../README.md) · [中文](../cn/20-review-path-and-retry-caps.md) · [Next: Trap-token design →](21-trap-token-design.md)

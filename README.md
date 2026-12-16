@@ -49,6 +49,8 @@ The sections above are overview summaries; each chapter's full content lives in 
 | 18 | Hit-aware aggregation (honeypot veto) | [en](en/18-hit-aware-aggregation.md) | [cn](cn/18-hit-aware-aggregation.md) |
 | 19 | Replay budget & instance space | [en](en/19-replay-budget-and-instance-space.md) | [cn](cn/19-replay-budget-and-instance-space.md) |
 | 20 | Review path & retry caps | [en](en/20-review-path-and-retry-caps.md) | [cn](cn/20-review-path-and-retry-caps.md) |
+| 21 | Trap-token design (FP budget & collision) | [en](en/21-trap-token-design.md) | [cn](cn/21-trap-token-design.md) |
+| 22 | Escalation ladders & expected cost | [en](en/22-escalation-ladder-expected-cost.md) | [cn](cn/22-escalation-ladder-expected-cost.md) |
 
 ### Machine-readable docs (/bot)
 
@@ -118,6 +120,8 @@ The repository distills several typical challenge patterns that balance **resist
 9. **Hit-aware aggregation (honeypot veto)**: the three-round count rule can outvote a lone honeypot hit; an accept-only veto (`accept → review` on any confirmed hit) closes the gap without a new hard oracle, and its worth is judged by `p > C_fr / (C_fa + C_fr)`: [en/18](en/18-hit-aware-aggregation.md) · [cn/18](cn/18-hit-aware-aggregation.md).
 10. **Replay budget (instance-space sizing)**: exact-repeat replay succeeds with probability `1 − (1 − 1/S)^q`; a static fixture (`S = 64`) has a 1% budget of 0, a polymorphic RBCP family (`S = 12288`) has 123: [en/19](en/19-replay-budget-and-instance-space.md) · [cn/19](cn/19-replay-budget-and-instance-space.md).
 11. **Review path with retry cap**: `review` resolves through at most one extra three-round batch, with honeypot hits sticky across batches (protocol RP-1): [en/20](en/20-review-path-and-retry-caps.md) · [cn/20](cn/20-review-path-and-retry-caps.md).
+12. **Trap-token design (FP budget)**: a honeypot hit is one-way evidence, but the token itself must not fire on clean answers — `FP/session = p_s/T` budgets stray suffixes, and a mod-10 token collides with a mod-5 checksum on 50% of sessions; fix with a disjoint alphabet and end-anchored matching: [en/21](en/21-trap-token-design.md) · [cn/21](cn/21-trap-token-design.md).
+13. **Escalation ladder (probe + full tier)**: a one-round probe with thresholds `θ_a`/`θ_e` gates a cheap accept/reject so only the middle band pays the full tier; expected cost `E = c1 + (π·e_r + (1−π)·e_m)·c2`, healthy when `e_r > e_m`: [en/22](en/22-escalation-ladder-expected-cost.md) · [cn/22](cn/22-escalation-ladder-expected-cost.md).
 
 ---
 
@@ -174,7 +178,9 @@ reBOTCHA/
 │   ├── 17-threshold-sensitivity-error-cost.md
 │   ├── 18-hit-aware-aggregation.md
 │   ├── 19-replay-budget-and-instance-space.md
-│   └── 20-review-path-and-retry-caps.md
+│   ├── 20-review-path-and-retry-caps.md
+│   ├── 21-trap-token-design.md
+│   └── 22-escalation-ladder-expected-cost.md
 ├── cn/                        # Chinese full chapters (strictly aligned with en/)
 │   ├── 01-reverse-captcha-overview.md
 │   ├── 02-knowledge-base-scope.md
@@ -195,7 +201,9 @@ reBOTCHA/
 │   ├── 17-threshold-sensitivity-error-cost.md
 │   ├── 18-hit-aware-aggregation.md
 │   ├── 19-replay-budget-and-instance-space.md
-│   └── 20-review-path-and-retry-caps.md
+│   ├── 20-review-path-and-retry-caps.md
+│   ├── 21-trap-token-design.md
+│   └── 22-escalation-ladder-expected-cost.md
 ├── bot/                       # High-density condensed contracts for AI agents
 │   ├── index.md               # BOT entry point and crawl guidance
 │   ├── human-signals.md       # Human traits and blind spots (machine-readable contract)

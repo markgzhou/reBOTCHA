@@ -17,6 +17,8 @@
 | P9 | Hit-aware aggregation (honeypot veto) | medium | per-round behavior switching by a relay | accept capped at review on any hit |
 | P10 | Replay budget / instance-space sizing | high (with large S) | recorded answers useless unless instance repeats | `P(q,S) <= eps` |
 | P11 | Review path with retry cap (RP-1) | medium | at most one extra batch; sticky hit | accept / reject / manual |
+| P12 | Trap-token FP budget / collision-safe token design | high (trap reliability) | humans never append hidden tokens | end-anchored exact token match |
+| P13 | Escalation ladder (cheap probe + full tier) | medium | middle-band clients pay the full cost | accept / escalate / reject |
 
 ## P1 — Multi-hop mapping + check digit
 
@@ -142,6 +144,37 @@ manual: out_of_band_decision   # design out of scope
 cases: [EC-20-1, EC-20-2]
 tradeoff: "retry lowers false reject, raises false accept; weigh with ch17 C_fa / C_fr"
 note: per-batch outcomes assumed independent in EC-20-2; correlated batches make r*r optimistic
+```
+
+## P12 — Trap-token FP budget / collision-safe token design
+
+```yaml
+pattern: trap_token_design
+false_positive_paths: [stray_suffix, residue_collision]
+stray_model: "FP/session = p_s / T"   # p_s = stray-suffix rate among clean machines; T = token space size
+cohort: "P(>=1 FP over K sessions) = 1 - (1 - p_s/T)^K"
+budget_rule: "T >= K * p_s / eps_c"   # eps_c = expected-FP budget per client over K sessions
+collision_rule: "t = digit_sum(answer) mod 10 vs checksum c = digit_sum mod 5 -> P(false hit) = 5/10"
+  # t == c iff sum mod 10 in {0..4}; fixture: RBCP 'ACD' -> clean output '112332-2' contains trap '-2'
+fixes:
+  disjoint_alphabet: "token alphabet disjoint from allowed answer format (e.g. 'x' + 2 hex) -> P = 0"
+  nonce_shift: "t = (sum + 13*nonce) mod 100 -> P = 5/100"   # reduces, does not eliminate
+  anchored_match: "hit iff output ENDS WITH the exact token; substring search collides with answer digits"
+non_goal: "token nonce adds no replay protection (visible-answer replay unaffected, ch19)"
+cases: [EC-21-1, EC-21-2]
+```
+
+## P13 — Escalation ladder (cheap probe + full tier)
+
+```yaml
+pattern: escalation_ladder
+stages: {probe: {rounds: 1, cost: c1}, full_tier: {rounds: "<= 6 (RP-1)", cost: c2}}
+thresholds: {theta_a: probe_accept, theta_e: probe_reject}   # theta_e <= theta_a
+flow: "s1 >= theta_a -> accept; theta_e <= s1 < theta_a -> escalate (RP-1, ch20); s1 < theta_e -> reject"
+cost: "E = c1 + (pi*e_r + (1-pi)*e_m)*c2"   # pi = relay share; e_m/e_r = escalation rates
+healthy: "e_r > e_m; e_m > e_r means the probe taxes machines -> recalibrate"
+constraints: [pre_stage_only_not_third_batch, theta_a_above_tier_accept_for_single_round_noise, calibrate_on_labeled_data_ch17]
+cases: [EC-22-1, EC-22-2]
 ```
 
 ## Validation contract
