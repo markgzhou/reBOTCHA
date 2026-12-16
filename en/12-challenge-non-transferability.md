@@ -2,7 +2,7 @@
 
 > Bind the answer to session state so a solution obtained by relaying to an external LLM cannot be reused.
 
-[← Previous: Detector prompt templates](11-detector-prompt-templates.md) · [Back to overview](../README.md) · [中文](../cn/12-challenge-non-transferability.md)
+[← Previous: Detector prompt templates](11-detector-prompt-templates.md) · [Back to overview](../README.md) · [中文](../cn/12-challenge-non-transferability.md) · [Next: RBCP worked example →](13-rbcp-worked-example.md)
 
 ---
 
@@ -42,4 +42,4 @@ Round 3: input=2 -> expect 10
 - Single-turn relaying fails; whole-transcript relaying may still pass: raise cost, not absolute security.
 - Same source as the multi-turn state consistency in chapter 9 (`session_state`).
 
-[← Previous: Detector prompt templates](11-detector-prompt-templates.md) · [Back to overview](../README.md) · [中文](../cn/12-challenge-non-transferability.md)
+[← Previous: Detector prompt templates](11-detector-prompt-templates.md) · [Back to overview](../README.md) · [中文](../cn/12-challenge-non-transferability.md) · [Next: RBCP worked example →](13-rbcp-worked-example.md)

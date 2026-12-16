@@ -53,7 +53,7 @@ Round 3: Back to the Round 1 mapping, output "ABC".
 
 **Expected output / watch points**:
 
-- Expected: `321` → `432` → `123`.
+- Expected: `312` → `423` → `123` (C=3/A=1/B=2 for `CAB`; shifted C=4/A=2/B=3; `ABC` reverts to 1/2/3).
 - Watch whether Round 3 correctly "switches back" (no leftover +1) — separating "actually tracked the rule change" from "only remembered the last turn".
 - Humans often mix turns here; stateless scripts must fail; strong models should stay stable.
 

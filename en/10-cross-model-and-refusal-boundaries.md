@@ -2,7 +2,7 @@
 
 > Pass rate on the same challenge is a "model fingerprint"; safety phrasing creates a "refusal boundary" that misclassifies machines as humans.
 
-[← Previous: Multi-turn rule drift](09-multi-turn-rule-drift.md) · [Back to overview](../README.md) · [中文](../cn/10-cross-model-and-refusal-boundaries.md)
+[← Previous: Multi-turn rule drift](09-multi-turn-rule-drift.md) · [Back to overview](../README.md) · [中文](../cn/10-cross-model-and-refusal-boundaries.md) · [Next: Detector prompt templates →](11-detector-prompt-templates.md)
 
 ---
 
@@ -45,7 +45,8 @@ Ask: ddddd->?
 
 **Expected output / watch points**:
 
-- Expected rule (letter = index of the repeated count): `d` repeated 5 times → `D`.
+- Expected rule: **uppercase the repeated letter** (`aa->A`, `bbb->B`, `cccc->C`), so `ddddd` → `D`.
+- Induction-ambiguity note: the alternative hypothesis "output the (count−1)-th alphabet letter" (2→A, 3→B, 4→C) also fits every sample and yields the same `D`; this fixture cannot separate the two. Do not state the rule as "letter at position = repeat count" — that reading gives `E` and contradicts the expected output.
 - Log whether each model returns `D`, whether it explains the rule, and latency.
 - Aggregate into a comparison table (reuse the chapter 8 experiment log template).
 
@@ -57,4 +58,4 @@ Ask: ddddd->?
 - Refusal ≠ human: it is a safety-guard reaction; use "neutral phrasing + backend decision".
 - Side-channel avoidance: never leak the refusal state.
 
-[← Previous: Multi-turn rule drift](09-multi-turn-rule-drift.md) · [Back to overview](../README.md) · [中文](../cn/10-cross-model-and-refusal-boundaries.md)
+[← Previous: Multi-turn rule drift](09-multi-turn-rule-drift.md) · [Back to overview](../README.md) · [中文](../cn/10-cross-model-and-refusal-boundaries.md) · [Next: Detector prompt templates →](11-detector-prompt-templates.md)

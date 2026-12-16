@@ -10,6 +10,7 @@
 
 - Multi-step transforms plus a modulo check digit raise the cost of mental math.
 - Tests whether the entity actually performed the validation rather than emitting a look-alike result: distinguish `PASS` from `FAIL`.
+- Fully worked, hand-verified reference: [chapter 13](13-rbcp-worked-example.md) (cases EC-13-1 / EC-13-2).
 
 ## 5.2 Semantic analogy and minimal compression
 

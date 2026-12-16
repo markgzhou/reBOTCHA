@@ -41,6 +41,8 @@ The sections above are overview summaries; each chapter's full content lives in 
 | 10 | Cross-model & refusal boundaries | [en](en/10-cross-model-and-refusal-boundaries.md) | [cn](cn/10-cross-model-and-refusal-boundaries.md) |
 | 11 | Detector prompt templates | [en](en/11-detector-prompt-templates.md) | [cn](cn/11-detector-prompt-templates.md) |
 | 12 | Challenge non-transferability | [en](en/12-challenge-non-transferability.md) | [cn](cn/12-challenge-non-transferability.md) |
+| 13 | RBCP worked example | [en](en/13-rbcp-worked-example.md) | [cn](cn/13-rbcp-worked-example.md) |
+| 14 | Latency window calibration | [en](en/14-latency-window-calibration.md) | [cn](cn/14-latency-window-calibration.md) |
 
 ### Machine-readable docs (/bot)
 
@@ -99,10 +101,10 @@ Machines are not omnipotent; a detector must bake the **real capabilities and li
 
 The repository distills several typical challenge patterns that balance **resistance to static scripts** against **machine solvability**:
 
-1. **Multi-hop symbol mapping + check digit (RBCP approach)**: multi-step transforms plus a modulo check digit raise the cost of mental math and verify that the validation actually ran (e.g. distinguishing `PASS` from `FAIL`).
+1. **Multi-hop symbol mapping + check digit (RBCP approach)**: multi-step transforms plus a modulo check digit raise the cost of mental math and verify that the validation actually ran (e.g. distinguishing `PASS` from `FAIL`). Fully worked, hand-verified fixture: [en/13](en/13-rbcp-worked-example.md) · [cn/13](cn/13-rbcp-worked-example.md).
 2. **Semantic analogy and minimal compression**: show a few examples of an implicit compression/transform style, testing induction over context and pattern.
 3. **Distractor filtering and dynamic rules**: inject noise/void items or adjust rules on the fly, testing whether the entity filters valid signals by context instead of relying on rigid regex.
-4. **Combined timing and format constraints**: fold response-time windows and strict output format into a combined evaluation, avoiding reliance on a single metric.
+4. **Combined timing and format constraints**: fold response-time windows and strict output format into a combined evaluation, avoiding reliance on a single metric. Calibrate the latency window from a trusted machine baseline: [en/14](en/14-latency-window-calibration.md) · [cn/14](cn/14-latency-window-calibration.md).
 5. **Multi-turn rule reuse / silent mutation**: bind a rule across turns (and mutate it silently), testing cross-turn memory and drift resistance.
 6. **Session-bound accumulation (anti-relay)**: bind the expected answer to server-side session state so a single-turn relay to an external LLM cannot reproduce it (raises transfer cost, not cryptographic security).
 
@@ -153,7 +155,9 @@ reBOTCHA/
 │   ├── 09-multi-turn-rule-drift.md
 │   ├── 10-cross-model-and-refusal-boundaries.md
 │   ├── 11-detector-prompt-templates.md
-│   └── 12-challenge-non-transferability.md
+│   ├── 12-challenge-non-transferability.md
+│   ├── 13-rbcp-worked-example.md
+│   └── 14-latency-window-calibration.md
 ├── cn/                        # Chinese full chapters (strictly aligned with en/)
 │   ├── 01-reverse-captcha-overview.md
 │   ├── 02-knowledge-base-scope.md
@@ -166,7 +170,9 @@ reBOTCHA/
 │   ├── 09-multi-turn-rule-drift.md
 │   ├── 10-cross-model-and-refusal-boundaries.md
 │   ├── 11-detector-prompt-templates.md
-│   └── 12-challenge-non-transferability.md
+│   ├── 12-challenge-non-transferability.md
+│   ├── 13-rbcp-worked-example.md
+│   └── 14-latency-window-calibration.md
 ├── bot/                       # High-density condensed contracts for AI agents
 │   ├── index.md               # BOT entry point and crawl guidance
 │   ├── human-signals.md       # Human traits and blind spots (machine-readable contract)

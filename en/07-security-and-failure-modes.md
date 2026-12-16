@@ -18,7 +18,7 @@
 
 ## 7.3 Common misjudgments and failure modes
 
-- Misreading "slow" as human (machine delayed by long reasoning).
+- Misreading "slow" as human (machine delayed by long reasoning). Mitigation: scenario-calibrated soft time scoring, see [chapter 14](14-latency-window-calibration.md).
 - Misreading "impure format" as human (model added extra explanation).
 - Misreading "occasional wrong answer" as human (untooled arithmetic error).
 

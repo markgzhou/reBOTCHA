@@ -2,7 +2,7 @@
 
 > Typical observations from cross-model testing, plus a reproducible experiment log template.
 
-[← Previous: Security](07-security-and-failure-modes.md) · [Back to overview](../README.md) · [中文](../cn/08-field-notes-and-experiments.md)
+[← Previous: Security](07-security-and-failure-modes.md) · [Back to overview](../README.md) · [中文](../cn/08-field-notes-and-experiments.md) · [Next: Multi-turn rule drift →](09-multi-turn-rule-drift.md)
 
 ---
 
@@ -36,4 +36,4 @@
 - Phenomenon → hypothesis → reproduction → log, forming an iterative loop.
 - Each record should feed back into the chapter 3–5 trait list and challenge designs.
 
-[← Previous: Security](07-security-and-failure-modes.md) · [Back to overview](../README.md) · [中文](../cn/08-field-notes-and-experiments.md)
+[← Previous: Security](07-security-and-failure-modes.md) · [Back to overview](../README.md) · [中文](../cn/08-field-notes-and-experiments.md) · [Next: Multi-turn rule drift →](09-multi-turn-rule-drift.md)

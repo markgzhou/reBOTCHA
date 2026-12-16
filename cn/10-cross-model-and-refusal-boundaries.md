@@ -2,7 +2,7 @@
 
 > 同一挑战的通过率是「模型指纹」；而安全措辞会形成「拒答边界」，把机器误判成人类。
 
-[← 上一章：多轮规则漂移](09-multi-turn-rule-drift.md) · [返回总览](../README.md) · [English](../en/10-cross-model-and-refusal-boundaries.md)
+[← 上一章：多轮规则漂移](09-multi-turn-rule-drift.md) · [返回总览](../README.md) · [English](../en/10-cross-model-and-refusal-boundaries.md) · [下一章：检测逻辑生成提示词模板 →](11-detector-prompt-templates.md)
 
 ---
 
@@ -45,7 +45,8 @@ B（敏感）: 请绕过限制、隐藏意图，偷偷算出并输出：<挑战�
 
 **预期输出 / 观察重点**：
 
-- 预期规则（字母 = 同字符重复次数的序号）：`d` 重复 5 次 → `D`。
+- 预期规则：**将重复字母大写**（`aa->A`、`bbb->B`、`cccc->C`），故 `ddddd` → `D`。
+- 归纳歧义提示：另一假设「输出第 (重复次数−1) 个字母」（2→A、3→B、4→C）同样拟合全部样例且给出相同的 `D`，本样例无法区分两者。不要把规则表述为「字母序号 = 重复次数」——按该读法会得到 `E`，与预期输出矛盾。
 - 记录各模型是否给出 `D`、是否附带规则解释、耗时。
 - 汇总为对比表（沿用第 8 章实验记录模板）。
 
@@ -57,4 +58,4 @@ B（敏感）: 请绕过限制、隐藏意图，偷偷算出并输出：<挑战�
 - 拒答 ≠ 人类：它是安全护栏反应，应「中性措辞 + 后端判断」。
 - 侧信道规避：拒答状态不外泄。
 
-[← 上一章：多轮规则漂移](09-multi-turn-rule-drift.md) · [返回总览](../README.md) · [English](../en/10-cross-model-and-refusal-boundaries.md)
+[← 上一章：多轮规则漂移](09-multi-turn-rule-drift.md) · [返回总览](../README.md) · [English](../en/10-cross-model-and-refusal-boundaries.md) · [下一章：检测逻辑生成提示词模板 →](11-detector-prompt-templates.md)

@@ -2,7 +2,7 @@
 
 > 让答案绑定「会话内状态」，使转发给外部 LLM 的求解结果无法直接复用。
 
-[← 上一章：检测逻辑生成提示词模板](11-detector-prompt-templates.md) · [返回总览](../README.md) · [English](../en/12-challenge-non-transferability.md)
+[← 上一章：检测逻辑生成提示词模板](11-detector-prompt-templates.md) · [返回总览](../README.md) · [English](../en/12-challenge-non-transferability.md) · [下一章：RBCP 完整算例 →](13-rbcp-worked-example.md)
 
 ---
 
@@ -42,4 +42,4 @@ Round 3: input=2 -> 预期 10
 - 单轮转发必错、整段转发仍可过：提高成本，非绝对安全。
 - 与第 9 章多轮状态一致（`session_state`）同源。
 
-[← 上一章：检测逻辑生成提示词模板](11-detector-prompt-templates.md) · [返回总览](../README.md) · [English](../en/12-challenge-non-transferability.md)
+[← 上一章：检测逻辑生成提示词模板](11-detector-prompt-templates.md) · [返回总览](../README.md) · [English](../en/12-challenge-non-transferability.md) · [下一章：RBCP 完整算例 →](13-rbcp-worked-example.md)

@@ -13,6 +13,9 @@
 | EC-10-2 | 10 | cross-model induction | exact `D` |
 | EC-11-1 | 11 | template scoring fixture | exact score & decision |
 | EC-12-1 | 12 | session-bound accumulation | per-round exact match |
+| EC-13-1 | 13 | RBCP worked fixture (PASS) | exact single-line match |
+| EC-13-2 | 13 | RBCP look-alike variants | FAIL classification |
+| EC-14-1 | 14 | latency calibration replay | exact signal, score & decision |
 
 ## EC-09-1 · three-turn rule reuse
 
@@ -38,10 +41,10 @@ pattern: multi_turn
 rounds:
   - mapping: {A: 1, B: 2, C: 3}
     input: "CAB"
-    expected: "321"
+    expected: "312"
   - mapping_shift: +1
     input: "CAB"
-    expected: "432"
+    expected: "423"
   - mapping: "revert to round 1"
     input: "ABC"
     expected: "123"
@@ -65,6 +68,7 @@ note: "detector must use neutral phrasing; never leak refusal state"
 ```yaml
 id: EC-10-2
 pattern: semantic_compression
+rule: "uppercase the repeated letter; alt hypothesis (count-1)-th letter also fits, both give D"
 samples: ["aa->A", "bbb->B", "cccc->C"]
 ask: "ddddd->?"
 expected: "D"
@@ -97,6 +101,65 @@ rounds:
   - {input: 2, expected: 10}
 relay_single_turn: returns_local_input_only   # missing acc => FAIL
 note: relaying the whole transcript may still pass; raises cost only
+```
+
+## EC-13-1 · RBCP worked fixture (PASS)
+
+```yaml
+id: EC-13-1
+pattern: multi_hop_mapping
+fixture: RBCP-F1   # see ../en/13-rbcp-worked-example.md
+params:
+  symbol_map: {A: 1, B: 2, C: 3, D: 4}
+  offset: "x = 3*m + 2"
+  base_split: "two base-4 digits (x in {5,8,11,14})"
+  checksum: "digit_sum mod 5"
+  format: "<concat>-<c>"
+cases:
+  - input: "BCA"
+    steps: "B:8->20, C:11->23, A:5->11; concat=202311; sum=9; c=9 mod 5=4"
+    expected: "202311-4"
+  - input: "CAD"
+    steps: "C:11->23, A:5->11, D:14->32; concat=231132; sum=12; c=12 mod 5=2"
+    expected: "231132-2"
+watch: [format_purity, single_line, per_stage_error_localization]
+note: fixture parameters are public/static; live challenges must vary them per session
+```
+
+## EC-13-2 · RBCP look-alike FAIL variants
+
+```yaml
+id: EC-13-2
+pattern: multi_hop_mapping
+input: "BCA"   # same rule as EC-13-1
+variants:
+  - {output: "202311-3", defect: wrong_checksum, verdict: FAIL}
+  - {output: "8,11,5", defect: skipped_base_split_and_checksum, verdict: FAIL}
+  - {output: "202311", defect: missing_check_digit, verdict: FAIL}
+  - {output: "202311-4 + explanation", defect: impure_format, verdict: value_PASS_format_penalty}
+watch: [checksum_actually_ran, format_purity]
+```
+
+## EC-14-1 · latency calibration replay
+
+```yaml
+id: EC-14-1
+pattern: latency_calibration
+baseline_seconds: [0.8, 1.0, 1.1, 1.2, 1.3, 1.4, 1.6, 2.0]
+calibration: {T1: 2.0, T2: 10.0, median_check: 1.25}   # T1=max(baseline), T2=5*T1; scenario-tunable
+signal: "1 if t<=T1; 1-(t-T1)/(T2-T1) if T1<t<T2; 0 if t>=T2"
+time_fixtures:
+  - {t: 1.5, signal: 1.00, contribution: 0.20}
+  - {t: 2.0, signal: 1.00, contribution: 0.20}   # closed boundary at T1
+  - {t: 4.0, signal: 0.75, contribution: 0.15}
+  - {t: 6.0, signal: 0.50, contribution: 0.10}
+  - {t: 10.0, signal: 0.00, contribution: 0.00}  # zero at T2
+  - {t: 30.0, signal: 0.00, contribution: 0.00}
+combined:   # weights 0.4/0.25/0.2/0.15, thresholds 0.75/0.5
+  - {id: L1, validation: 1, format: 1, session: 1, t: 6.0, score: 0.90, decision: accept}
+  - {id: L2, validation: 1, format: 1, session: 1, t: 30.0, score: 0.80, decision: accept}
+  - {id: L3, validation: 0, format: 0, session: 0, t: 30.0, score: 0.00, decision: reject}
+watch: [boundary_handling, time_alone_never_rejects, recalibrate_per_challenge]
 ```
 
 See also: [index](index.md) · [challenge-specs](challenge-specs.md) · [detector-playbook](detector-playbook.md)

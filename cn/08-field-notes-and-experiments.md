@@ -2,7 +2,7 @@
 
 > 跨模型实测中的典型现象与可复现的实验记录模板。
 
-[← 上一章：安全边界](07-security-and-failure-modes.md) · [返回总览](../README.md) · [English](../en/08-field-notes-and-experiments.md)
+[← 上一章：安全边界](07-security-and-failure-modes.md) · [返回总览](../README.md) · [English](../en/08-field-notes-and-experiments.md) · [下一章：多轮规则漂移 →](09-multi-turn-rule-drift.md)
 
 ---
 
@@ -36,4 +36,4 @@
 - 现象 → 推测 → 复现 → 记录，形成可迭代闭环。
 - 每条记录应能反哺第 3–5 章的特征清单与挑战设计。
 
-[← 上一章：安全边界](07-security-and-failure-modes.md) · [返回总览](../README.md) · [English](../en/08-field-notes-and-experiments.md)
+[← 上一章：安全边界](07-security-and-failure-modes.md) · [返回总览](../README.md) · [English](../en/08-field-notes-and-experiments.md) · [下一章：多轮规则漂移 →](09-multi-turn-rule-drift.md)

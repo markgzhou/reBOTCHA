@@ -20,6 +20,8 @@ pattern: multi_hop_mapping
 steps: [symbol_map, arithmetic_offset, base_split, checksum_modulo]
 verdict: { pass: computed_match, fail: mismatch }
 purpose: raise mental-math cost; verify the validation actually ran
+cases: [EC-13-1, EC-13-2]   # worked fixture RBCP-F1, see ../en/13-rbcp-worked-example.md
+note: fixture parameters are public/static; live challenges must vary them per session
 ```
 
 ## P2 — Semantic analogy + minimal compression
@@ -44,6 +46,7 @@ rejects: rigid_regex_only_solvers
 pattern: constraint_combo
 constraints: [response_time_window, strict_output_format]
 tradeoff: make long_chain_of_thought uneconomical
+calibration: see ../en/14-latency-window-calibration.md (EC-14-1)   # window from trusted machine baseline
 ```
 
 ## P5 — Multi-turn rule reuse / silent mutation

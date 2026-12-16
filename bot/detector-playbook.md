@@ -18,6 +18,10 @@ signals:
     weight: 0.25
   response_time:       # falls in machine-expected window
     weight: 0.2
+    detail:
+      calibration: "T1 = max(trusted_machine_baseline); T2 = 5*T1"   # scenario-tunable, see ch14 / EC-14-1
+      signal: "1 if t<=T1; 1-(t-T1)/(T2-T1) if T1<t<T2; 0 if t>=T2"
+      bound: max_penalty_equals_weight   # time alone can never reject
   session_state:       # cross-turn rule memory & continuity
     weight: 0.15
     detail:
@@ -38,10 +42,11 @@ decision:
 
 1. Load `human-signals.md` → derive penalty signals.
 2. Load `challenge-specs.md` → pick pattern(s) and verdict rules.
-3. Emit a scoring function over the dimensions above.
-4. Emit an experiment record per `../en/08-field-notes-and-experiments.md`.
-5. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*).
-6. Optionally start from the reusable prompt template (see `../en/11-detector-prompt-templates.md`).
+3. Calibrate the `response_time` window from a trusted machine baseline (see `../en/14-latency-window-calibration.md`).
+4. Emit a scoring function over the dimensions above.
+5. Emit an experiment record per `../en/08-field-notes-and-experiments.md`.
+6. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*, EC-13-*, EC-14-*).
+7. Optionally start from the reusable prompt template (see `../en/11-detector-prompt-templates.md`).
 
 ## 5. Guardrails
 

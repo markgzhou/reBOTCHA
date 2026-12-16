@@ -16,7 +16,7 @@
 
 - **Validation result**: does `PASS` / `FAIL` match the expectation.
 - **Format purity**: is the output zero-redundancy and strictly on-format.
-- **Response time**: does it fall in the machine-expected window (separating slow humans from overly long reasoning).
+- **Response time**: does it fall in the machine-expected window (separating slow humans from overly long reasoning). Calibrate the window per scenario — see [chapter 14](14-latency-window-calibration.md).
 - **Session state**: is cross-turn rule memory and state continuity stable.
 
 ## 6.3 Reusable prompt template (added)
