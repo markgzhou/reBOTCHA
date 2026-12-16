@@ -2,7 +2,7 @@
 
 > A single challenge can be noisy or typo-prone; a three-round aggregate can strengthen evidence without turning any one signal into a hard oracle.
 
-[← Previous: Latency window calibration](14-latency-window-calibration.md) · [Back to overview](../README.md) · [中文](../cn/15-three-round-evidence-aggregation.md)
+[← Previous: Latency window calibration](14-latency-window-calibration.md) · [Back to overview](../README.md) · [中文](../cn/15-three-round-evidence-aggregation.md) · [Next: Relay honeypots and instruction traps →](16-relay-honeypot-instructions.md)
 
 ---
 
@@ -59,4 +59,4 @@ Calculations:
 - Rejection can follow a median below 0.50 or at least two rounds below 0.50.
 - Ambiguous middle cases go to review rather than receiving a false binary verdict.
 
-[← Previous: Latency window calibration](14-latency-window-calibration.md) · [Back to overview](../README.md) · [中文](../cn/15-three-round-evidence-aggregation.md)
+[← Previous: Latency window calibration](14-latency-window-calibration.md) · [Back to overview](../README.md) · [中文](../cn/15-three-round-evidence-aggregation.md) · [Next: Relay honeypots and instruction traps →](16-relay-honeypot-instructions.md)

@@ -13,6 +13,7 @@
 | P5 | Multi-turn rule reuse / silent mutation | high | cross-turn memory | per-round exact match |
 | P6 | Session-bound accumulation (anti-relay) | high | needs session state | per-round exact match |
 | P7 | Three-round evidence aggregation | medium | reject transient/noisy binary calls | median + two-of-three rule |
+| P8 | Relay honeypot / instruction trap | medium | humans never compute hidden tokens | computed-token hit (one-way) |
 
 ## P1 — Multi-hop mapping + check digit
 
@@ -80,6 +81,20 @@ reject: "median < 0.50 or at least 2 rounds < 0.50"
 otherwise: review
 cases: [EC-15-1]
 note: aggregation is conservative and not a cryptographic/authentication guarantee
+```
+
+## P8 — Relay honeypot / instruction trap
+
+```yaml
+pattern: relay_honeypot
+embed: hidden_instruction_in_text_stream   # invisible/irrelevant to the human-visible task
+token: computed_from_answer   # e.g. "-" + (digit_sum(answer) mod 10); fresh per session
+hit_rule: output_contains_computed_token   # paste-only humans cannot produce it
+scoring: hit_zeroes_validation_and_format   # max remaining 0.35 < 0.50 -> reject by combination
+soft_variant: hit_zeroes_validation_only    # max 0.60 -> review; accessibility-tunable
+evidence: one_way   # miss never proves "no relay" (instruction hierarchy)
+cases: [EC-16-1]
+note: complements P6 against whole-transcript relays; never expose trap state (ch07)
 ```
 
 ## Validation contract

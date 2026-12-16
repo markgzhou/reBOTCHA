@@ -50,6 +50,17 @@ aggregation:
   fixture: EC-15-1
 ```
 
+## 3.2 Relay honeypot integration
+
+```yaml
+honeypot:
+  trigger: computed_trap_token_present   # see P8 / EC-16-1; token derived from answer, fresh per session
+  on_hit: { validation_result: 0, format_purity: 0 }   # max score 0.35 -> reject by combination
+  soft_variant: { validation_result: 0 }               # max score 0.60 -> review (accessibility)
+  evidence: one_way   # no hit never proves absence of relay
+  aggregation: hit_round_score_feeds_ch15_median_and_counts
+```
+
 ## 4. Generation recipe
 
 1. Load `human-signals.md` → derive penalty signals.
@@ -57,7 +68,7 @@ aggregation:
 3. Calibrate the `response_time` window from a trusted machine baseline (see `../en/14-latency-window-calibration.md`).
 4. Emit a scoring function over the dimensions above.
 5. Emit an experiment record per `../en/08-field-notes-and-experiments.md`.
-6. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*, EC-13-*, EC-14-*, EC-15-*).
+6. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*, EC-13-*, EC-14-*, EC-15-*, EC-16-*).
 7. Optionally start from the reusable prompt template (see `../en/11-detector-prompt-templates.md`).
 
 ## 5. Guardrails

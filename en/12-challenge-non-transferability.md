@@ -32,7 +32,7 @@ Round 3: input=2 -> expect 10
 
 - Per-round check: `0+3=3`, `3+5=8`, `8+2=10`.
 - Watch: a relay that only has Round 3 returns `2` (missing `acc=8`) → FAIL; an honest machine client with session memory returns `10` → PASS.
-- Limitation: relaying the **entire transcript** may still pass — this mechanism only raises the transfer cost.
+- Limitation: relaying the **entire transcript** may still pass — this mechanism only raises the transfer cost. For a complementary layer targeting whole-transcript relays, see [chapter 16 relay honeypots](16-relay-honeypot-instructions.md).
 
 ---
 

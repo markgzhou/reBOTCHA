@@ -2,7 +2,7 @@
 
 > 单轮挑战可能受噪声或临时失误影响；三轮聚合能增强证据，但不会把任意单一信号变成绝对判定器。
 
-[← 上一章：耗时区间标定](14-latency-window-calibration.md) · [返回总览](../README.md) · [English](../en/15-three-round-evidence-aggregation.md)
+[← 上一章：耗时区间标定](14-latency-window-calibration.md) · [返回总览](../README.md) · [English](../en/15-three-round-evidence-aggregation.md) · [下一章：中继蜜罐与指令陷阱 →](16-relay-honeypot-instructions.md)
 
 ---
 
@@ -59,4 +59,4 @@ else:
 - 中位数低于 0.50，或至少两轮低于 0.50，可能触发拒绝。
 - 中间模糊区进入人工复核，而不产生虚假的二元判定。
 
-[← 上一章：耗时区间标定](14-latency-window-calibration.md) · [返回总览](../README.md) · [English](../en/15-three-round-evidence-aggregation.md)
+[← 上一章：耗时区间标定](14-latency-window-calibration.md) · [返回总览](../README.md) · [English](../en/15-three-round-evidence-aggregation.md) · [下一章：中继蜜罐与指令陷阱 →](16-relay-honeypot-instructions.md)

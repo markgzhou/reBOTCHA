@@ -44,6 +44,7 @@ The sections above are overview summaries; each chapter's full content lives in 
 | 13 | RBCP worked example | [en](en/13-rbcp-worked-example.md) | [cn](cn/13-rbcp-worked-example.md) |
 | 14 | Latency window calibration | [en](en/14-latency-window-calibration.md) | [cn](cn/14-latency-window-calibration.md) |
 | 15 | Three-round evidence aggregation | [en](en/15-three-round-evidence-aggregation.md) | [cn](cn/15-three-round-evidence-aggregation.md) |
+| 16 | Relay honeypots & instruction traps | [en](en/16-relay-honeypot-instructions.md) | [cn](cn/16-relay-honeypot-instructions.md) |
 
 ### Machine-readable docs (/bot)
 
@@ -109,6 +110,7 @@ The repository distills several typical challenge patterns that balance **resist
 5. **Multi-turn rule reuse / silent mutation**: bind a rule across turns (and mutate it silently), testing cross-turn memory and drift resistance.
 6. **Session-bound accumulation (anti-relay)**: bind the expected answer to server-side session state so a single-turn relay to an external LLM cannot reproduce it (raises transfer cost, not cryptographic security).
 7. **Three-round evidence aggregation**: require repeated acceptance evidence while routing ambiguous middle scores to review and rejecting only sustained failure.
+8. **Relay honeypots / instruction traps**: embed a hidden instruction requiring a computed token that only an automated language processor would append; a hit is one-way evidence of an LLM relay, integrated into combined scoring: [en/16](en/16-relay-honeypot-instructions.md) · [cn/16](cn/16-relay-honeypot-instructions.md).
 
 ---
 
@@ -160,7 +162,8 @@ reBOTCHA/
 │   ├── 12-challenge-non-transferability.md
 │   ├── 13-rbcp-worked-example.md
 │   ├── 14-latency-window-calibration.md
-│   └── 15-three-round-evidence-aggregation.md
+│   ├── 15-three-round-evidence-aggregation.md
+│   └── 16-relay-honeypot-instructions.md
 ├── cn/                        # Chinese full chapters (strictly aligned with en/)
 │   ├── 01-reverse-captcha-overview.md
 │   ├── 02-knowledge-base-scope.md
@@ -176,7 +179,8 @@ reBOTCHA/
 │   ├── 12-challenge-non-transferability.md
 │   ├── 13-rbcp-worked-example.md
 │   ├── 14-latency-window-calibration.md
-│   └── 15-three-round-evidence-aggregation.md
+│   ├── 15-three-round-evidence-aggregation.md
+│   └── 16-relay-honeypot-instructions.md
 ├── bot/                       # High-density condensed contracts for AI agents
 │   ├── index.md               # BOT entry point and crawl guidance
 │   ├── human-signals.md       # Human traits and blind spots (machine-readable contract)
