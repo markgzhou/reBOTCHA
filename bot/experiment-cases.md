@@ -19,6 +19,8 @@
 | EC-15-1 | 15 | three-round evidence aggregation | exact median & decision |
 | EC-16-1 | 16 | relay honeypot replay | computed-token hit, score & decision |
 | EC-17-1 | 17 | threshold sensitivity sweep | exact FA/FR & cost-minimizing θ |
+| EC-18-1 | 18 | hit-aware aggregation replay | exact baseline vs veto decision |
+| EC-18-2 | 18 | veto break-even cost | exact break-even p |
 
 ## EC-09-1 · three-turn rule reuse
 
@@ -228,6 +230,36 @@ costs:   # pick theta minimizing FA*C_fa + FR*C_fr
   - {id: B, C_fa: 1, C_fr: 100, pick: 0.65, by_theta: {0.80: 301, 0.75: 202, 0.65: 103}}
 watch: [tradeoff_monotonic, cost_driven_theta, recompute_after_weight_change, use_aggregated_not_single_round_scores]
 note: honeypot hit (ch16) caps a round at 0.35 -> below every listed theta, so it exits the accept band without touching theta
+```
+
+## EC-18-1 · hit-aware aggregation replay
+
+```yaml
+id: EC-18-1
+pattern: hit_aware_aggregation
+scoring: {weights: [0.4, 0.25, 0.2, 0.15], T1: 2.0, T2: 10.0, thresholds: [0.75, 0.5]}   # same source as EC-14-1 / EC-16-1
+round_caps: {hard_hit_t6: 0.25, soft_hit_max: 0.60}   # soft = 0.25+0.20+0.15
+fixtures:
+  - {id: V1, rounds: [1.00, 0.80, 0.25], hits: 1, kind: hard, median: 0.80, below_050: 1, below_075: 1, baseline: accept, hit_aware: review}
+  - {id: V2, rounds: [1.00, 0.85, 0.80], hits: 0, median: 0.85, below_050: 0, below_075: 0, baseline: accept, hit_aware: accept}
+  - {id: V3, rounds: [0.25, 0.25, 0.90], hits: 2, kind: hard, median: 0.25, below_050: 2, below_075: 2, baseline: reject, hit_aware: reject}
+  - {id: V4, rounds: [0.60, 0.95, 0.90], hits: 1, kind: soft, median: 0.90, below_050: 0, below_075: 1, baseline: accept, hit_aware: review}
+  - {id: V5, rounds: [0.95, 0.90, 0.30], hits: 0, median: 0.90, below_050: 1, below_075: 1, baseline: accept, hit_aware: accept}
+equivalence_check: "n=3 median conditions == count conditions; exhaustive replay over 21^3=9261 grid triples (0.05 step)"
+watch: [accept_only_veto, no_veto_without_hit_V5, two_hard_hits_already_reject_V3, soft_hit_needs_veto_V4, never_expose_veto_state]
+```
+
+## EC-18-2 · veto break-even cost
+
+```yaml
+id: EC-18-2
+pattern: veto_break_even
+rule: "veto helps iff p*C_fa > (1-p)*C_fr  <=>  p > C_fr/(C_fa+C_fr)"   # p = share of veto-affected subjects that are relays
+scenarios:   # same C_fa / C_fr as EC-17-1
+  - {id: A, C_fa: 100, C_fr: 1,   break_even_p: "1/101 ~ 0.0099"}
+  - {id: B, C_fa: 1,   C_fr: 100, break_even_p: "100/101 ~ 0.9901"}
+watch: [estimate_p_from_labeled_hit_rounds, use_aggregated_scores, re_estimate_after_trap_or_population_change]
+note: scenario B usually turns hit_veto off
 ```
 
 See also: [index](index.md) · [challenge-specs](challenge-specs.md) · [detector-playbook](detector-playbook.md)

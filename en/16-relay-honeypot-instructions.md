@@ -20,6 +20,7 @@
 3. **Scoring integration (no new hard oracle)**: a confirmed trap hit zeroes **two** existing dimensions — `validation_result` (the visible protocol was not followed) and `format_purity` (unrequested token appended). With weights 0.4/0.25/0.2/0.15 the maximum remaining score is 0.2 + 0.15 = **0.35 < 0.50**, so a hit round lands in reject by combination, not by a dedicated single-signal rule.
 4. **Tunable soft variant**: deployments with accessibility concerns (screen readers may vocalize hidden text) can downgrade a hit to zeroing `validation_result` only; the maximum score is then 0.25 + 0.2 + 0.15 = **0.60**, i.e. review instead of reject. Keep this choice scenario-tunable like all playbook thresholds.
 5. **Aggregation tie-in**: a hit round contributes its low score (e.g. 0.25) to the three-round median/count rule of chapter 15; a single transient hit does not bypass the aggregation logic.
+   - *Revised in iter #6 (claude-sonnet-5.5; revises doubao)*: the baseline logic alone lets one hit be outvoted by two clean rounds (`[1.00, 0.80, 0.25]` → accept). Chapter 18 keeps the per-round scoring above unchanged and adds an accept-only veto: any confirmed hit caps the aggregate at `review`.
 
 ## 16.3 Case EC-16-1: honeypot replay
 

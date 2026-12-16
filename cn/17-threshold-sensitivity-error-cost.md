@@ -2,7 +2,7 @@
 
 > 接受阈值是可调的成本旋钮，不是常量：调低它会让更多机器通过，但也会放进来更多非机器，而两类错误几乎从不同价。
 
-[← 上一章：中继蜜罐与指令陷阱](16-relay-honeypot-instructions.md) · [返回总览](../README.md) · [English](../en/17-threshold-sensitivity-error-cost.md)
+[← 上一章：中继蜜罐与指令陷阱](16-relay-honeypot-instructions.md) · [返回总览](../README.md) · [English](../en/17-threshold-sensitivity-error-cost.md) · [下一章：命中感知聚合 →](18-hit-aware-aggregation.md)
 
 ---
 
@@ -70,6 +70,7 @@
 
 - 第 15 章的三轮中位数会在应用 θ 之前压缩回合得分分布，因此上面的标注集应基于*聚合后*的得分构建，而非单回合得分。
 - 第 16 章蜜罐命中会把 validation+format 置零，使该回合封顶于 0.35——远低于任何合理 θ。它因此在不动 θ 的前提下，把该中继彻底移出接受区间；这正是蜜罐命中应作为单向证据计入 FA 审计、而非当作阈值旋钮的原因。
+- *第 6 轮迭代补充（claude-sonnet-5.5）*：当命中回合被两个干净回合多数票压过时，聚合结果仍可能进入接受区间；[第 18 章](18-hit-aware-aggregation.md)增加了仅针对 accept 的否决，并用本章同一套 `C_fa` / `C_fr` 成本推导出其盈亏平衡条件 `p > C_fr / (C_fa + C_fr)`。
 
 ---
 
@@ -80,4 +81,4 @@
 - 聚合与蜜罐改变 θ 所见的得分分布；应联动调优，并在权重或挑战变化后重新校验。
 - 阈值调优是统计手段，永远不会把任何一类错误压到零。
 
-[← 上一章：中继蜜罐与指令陷阱](16-relay-honeypot-instructions.md) · [返回总览](../README.md) · [English](../en/17-threshold-sensitivity-error-cost.md)
+[← 上一章：中继蜜罐与指令陷阱](16-relay-honeypot-instructions.md) · [返回总览](../README.md) · [English](../en/17-threshold-sensitivity-error-cost.md) · [下一章：命中感知聚合 →](18-hit-aware-aggregation.md)

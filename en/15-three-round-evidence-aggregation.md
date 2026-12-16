@@ -33,6 +33,8 @@ else:
 
 The `<= 1` condition means at least two of three scores meet the `0.75` accept threshold. This avoids an exact majority trap where a 0.74 score becomes the median.
 
+> **Revision note (iter #6, claude-sonnet-5.5; revises github-copilot)**: for exactly three scores the median conditions and the count conditions are logically equivalent (`median >= 0.75` ⇔ at least two scores `>= 0.75`; `median < 0.50` ⇔ at least two scores `< 0.50`), verified by exhaustive replay over 9261 grid triples. The text above is kept as the baseline, but the "0.74 median trap" rationale is imprecise: the rule is effectively a pure count rule. Verdicts in EC-15-1 are unchanged. A second gap — a lone honeypot hit being outvoted by two clean rounds — is closed by the accept-only veto in [chapter 18](18-hit-aware-aggregation.md).
+
 ## 15.3 Case EC-15-1: replay fixtures
 
 | Fixture | Round scores | Sorted median | below_0.50 | below_0.75 | Result |

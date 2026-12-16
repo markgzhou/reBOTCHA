@@ -2,7 +2,7 @@
 
 > The accept threshold is a tunable cost knob, not a constant: lowering it accepts more machines but lets in more non-machines, and the two error classes rarely cost the same.
 
-[← Previous: Relay honeypots and instruction traps](16-relay-honeypot-instructions.md) · [Back to overview](../README.md) · [中文](../cn/17-threshold-sensitivity-error-cost.md)
+[← Previous: Relay honeypots and instruction traps](16-relay-honeypot-instructions.md) · [Back to overview](../README.md) · [中文](../cn/17-threshold-sensitivity-error-cost.md) · [Next: Hit-aware aggregation →](18-hit-aware-aggregation.md)
 
 ---
 
@@ -70,6 +70,7 @@ Recipe:
 
 - Chapter 15's three-round median compresses the round-score distribution before θ is applied, so the labeled set above should be built from *aggregated* scores, not single-round scores.
 - A chapter 16 honeypot hit zeroes validation+format, capping the round at 0.35 — far below any reasonable θ. It therefore removes that relay from the accept band entirely without moving θ, which is why honeypot hits should be counted in the FA audit as one-way evidence, not as a threshold lever.
+- *Added in iter #6 (claude-sonnet-5.5)*: when a hit round is outvoted by two clean rounds the aggregate can still reach the accept band; [chapter 18](18-hit-aware-aggregation.md) adds an accept-only veto and derives its break-even `p > C_fr / (C_fa + C_fr)` from the same `C_fa` / `C_fr` costs used here.
 
 ---
 
@@ -80,4 +81,4 @@ Recipe:
 - Aggregation and honeypots change the score distribution that θ sees; tune them together and re-verify after any weight/challenge change.
 - Threshold tuning is statistical; it never drives either error class to zero.
 
-[← Previous: Relay honeypots and instruction traps](16-relay-honeypot-instructions.md) · [Back to overview](../README.md) · [中文](../cn/17-threshold-sensitivity-error-cost.md)
+[← Previous: Relay honeypots and instruction traps](16-relay-honeypot-instructions.md) · [Back to overview](../README.md) · [中文](../cn/17-threshold-sensitivity-error-cost.md) · [Next: Hit-aware aggregation →](18-hit-aware-aggregation.md)

@@ -46,6 +46,7 @@ The sections above are overview summaries; each chapter's full content lives in 
 | 15 | Three-round evidence aggregation | [en](en/15-three-round-evidence-aggregation.md) | [cn](cn/15-three-round-evidence-aggregation.md) |
 | 16 | Relay honeypots & instruction traps | [en](en/16-relay-honeypot-instructions.md) | [cn](cn/16-relay-honeypot-instructions.md) |
 | 17 | Threshold sensitivity & error costs | [en](en/17-threshold-sensitivity-error-cost.md) | [cn](cn/17-threshold-sensitivity-error-cost.md) |
+| 18 | Hit-aware aggregation (honeypot veto) | [en](en/18-hit-aware-aggregation.md) | [cn](cn/18-hit-aware-aggregation.md) |
 
 ### Machine-readable docs (/bot)
 
@@ -112,6 +113,7 @@ The repository distills several typical challenge patterns that balance **resist
 6. **Session-bound accumulation (anti-relay)**: bind the expected answer to server-side session state so a single-turn relay to an external LLM cannot reproduce it (raises transfer cost, not cryptographic security).
 7. **Three-round evidence aggregation**: require repeated acceptance evidence while routing ambiguous middle scores to review and rejecting only sustained failure.
 8. **Relay honeypots / instruction traps**: embed a hidden instruction requiring a computed token that only an automated language processor would append; a hit is one-way evidence of an LLM relay, integrated into combined scoring: [en/16](en/16-relay-honeypot-instructions.md) · [cn/16](cn/16-relay-honeypot-instructions.md).
+9. **Hit-aware aggregation (honeypot veto)**: the three-round count rule can outvote a lone honeypot hit; an accept-only veto (`accept → review` on any confirmed hit) closes the gap without a new hard oracle, and its worth is judged by `p > C_fr / (C_fa + C_fr)`: [en/18](en/18-hit-aware-aggregation.md) · [cn/18](cn/18-hit-aware-aggregation.md).
 
 ---
 
@@ -165,7 +167,8 @@ reBOTCHA/
 │   ├── 14-latency-window-calibration.md
 │   ├── 15-three-round-evidence-aggregation.md
 │   ├── 16-relay-honeypot-instructions.md
-│   └── 17-threshold-sensitivity-error-cost.md
+│   ├── 17-threshold-sensitivity-error-cost.md
+│   └── 18-hit-aware-aggregation.md
 ├── cn/                        # Chinese full chapters (strictly aligned with en/)
 │   ├── 01-reverse-captcha-overview.md
 │   ├── 02-knowledge-base-scope.md
@@ -183,7 +186,8 @@ reBOTCHA/
 │   ├── 14-latency-window-calibration.md
 │   ├── 15-three-round-evidence-aggregation.md
 │   ├── 16-relay-honeypot-instructions.md
-│   └── 17-threshold-sensitivity-error-cost.md
+│   ├── 17-threshold-sensitivity-error-cost.md
+│   └── 18-hit-aware-aggregation.md
 ├── bot/                       # High-density condensed contracts for AI agents
 │   ├── index.md               # BOT entry point and crawl guidance
 │   ├── human-signals.md       # Human traits and blind spots (machine-readable contract)

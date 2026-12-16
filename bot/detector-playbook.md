@@ -58,7 +58,22 @@ honeypot:
   on_hit: { validation_result: 0, format_purity: 0 }   # max score 0.35 -> reject by combination
   soft_variant: { validation_result: 0 }               # max score 0.60 -> review (accessibility)
   evidence: one_way   # no hit never proves absence of relay
-  aggregation: hit_round_score_feeds_ch15_median_and_counts
+  aggregation: hit_round_score_feeds_ch15_median_and_counts   # baseline; see 3.4 for the accept-only veto added in iter #6
+```
+
+## 3.4 Hit-aware aggregation (honeypot veto)
+
+```yaml
+hit_aware_aggregation:
+  base: section_3.1_rule   # for n=3 the median and count conditions are equivalent (ch15 revision note)
+  hits: rounds_with_confirmed_computed_token_hit
+  rule: "if base == accept and hits >= 1: review; else: base"
+  scope: accept_only        # reject/review pass through; no new hard oracle
+  soft_variant: hit_round_cap_0.60   # not < 0.50, so the veto is what prevents accept
+  tunable: hit_veto = on|off
+  worth_it: "p > C_fr / (C_fa + C_fr)"   # A: 1/101 ~ 0.0099; B: 100/101 ~ 0.9901 (ch17 costs)
+  low_score_without_hit: no_veto
+  fixtures: [EC-18-1, EC-18-2]
 ```
 
 ## 3.3 Threshold selection (asymmetric error costs)
@@ -80,7 +95,7 @@ threshold_selection:
 3. Calibrate the `response_time` window from a trusted machine baseline (see `../en/14-latency-window-calibration.md`).
 4. Emit a scoring function over the dimensions above.
 5. Emit an experiment record per `../en/08-field-notes-and-experiments.md`.
-6. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*, EC-13-*, EC-14-*, EC-15-*, EC-16-*, EC-17-*).
+6. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*, EC-13-*, EC-14-*, EC-15-*, EC-16-*, EC-17-*, EC-18-*).
 7. Optionally start from the reusable prompt template (see `../en/11-detector-prompt-templates.md`).
 
 ## 5. Guardrails

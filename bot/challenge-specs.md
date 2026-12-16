@@ -14,6 +14,7 @@
 | P6 | Session-bound accumulation (anti-relay) | high | needs session state | per-round exact match |
 | P7 | Three-round evidence aggregation | medium | reject transient/noisy binary calls | median + two-of-three rule |
 | P8 | Relay honeypot / instruction trap | medium | humans never compute hidden tokens | computed-token hit (one-way) |
+| P9 | Hit-aware aggregation (honeypot veto) | medium | per-round behavior switching by a relay | accept capped at review on any hit |
 
 ## P1 — Multi-hop mapping + check digit
 
@@ -95,6 +96,21 @@ soft_variant: hit_zeroes_validation_only    # max 0.60 -> review; accessibility-
 evidence: one_way   # miss never proves "no relay" (instruction hierarchy)
 cases: [EC-16-1]
 note: complements P6 against whole-transcript relays; never expose trap state (ch07)
+```
+
+## P9 — Hit-aware aggregation (honeypot veto)
+
+```yaml
+pattern: hit_aware_aggregation
+base: P7_rule            # n=3: median conditions == count conditions (equivalent; see ch15 revision note)
+hits: count_of_rounds_with_confirmed_computed_token_hit   # P8
+rule: "result = review if base == accept and hits >= 1 else base"
+veto_scope: accept_only  # never creates reject by itself -> no single-signal hard decision
+tunable: hit_veto = on | off   # off only when C_fr >> C_fa
+worth_it: "p > C_fr / (C_fa + C_fr)"   # p = share of veto-affected subjects that are relays
+cases: [EC-18-1, EC-18-2]
+boundary: instruction-following LLM agents are indistinguishable from relays on this signal -> disable P8 if they must be admitted
+note: low score without a hit never vetoes (EC-18-1 V5); never expose hit/veto state (ch07)
 ```
 
 ## Validation contract
