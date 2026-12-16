@@ -145,7 +145,7 @@ threshold_selection:
 3. Calibrate the `response_time` window from a trusted machine baseline (see `../en/14-latency-window-calibration.md`).
 4. Emit a scoring function over the dimensions above.
 5. Emit an experiment record per `../en/08-field-notes-and-experiments.md`.
-6. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*, EC-13-*, EC-14-*, EC-15-*, EC-16-*, EC-17-*, EC-18-*, EC-19-*, EC-20-*, EC-21-*, EC-22-*).
+6. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*, EC-13-*, EC-14-*, EC-15-*, EC-16-*, EC-17-*, EC-18-*, EC-19-*, EC-20-*, EC-21-*, EC-22-*, EC-23-*, EC-24-*).
 7. Optionally start from the reusable prompt template (see `../en/11-detector-prompt-templates.md`).
 
 ## 5. Guardrails

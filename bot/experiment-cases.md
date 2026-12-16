@@ -29,6 +29,10 @@
 | EC-21-2 | 21 | trap-token checksum collision | exact false-hit fixture |
 | EC-22-1 | 22 | escalation ladder sweep | exact FA/FR/esc & cost |
 | EC-22-2 | 22 | ladder expected cost under mix | exact E vs flat tier |
+| EC-23-1 | 23 | incomplete-session policy comparison | exact FA/FR/manual under P0/P1/P2 |
+| EC-23-2 | 23 | timeout tax under P1 | exact Delta = 0.675 |
+| EC-24-1 | 24 | effective sample size | exact n_eff table |
+| EC-24-2 | 24 | count-rule FA inflation | directional +34% |
 
 ## EC-09-1 · three-turn rule reuse
 
@@ -395,3 +399,59 @@ watch: [healthy_ladder_has_e_r_gt_e_m, C2_taxes_machines, estimate_pi_on_traffic
 ```
 
 See also: [index](index.md) · [challenge-specs](challenge-specs.md) · [detector-playbook](detector-playbook.md)
+
+## EC-23-1 · incomplete-session policy comparison
+
+```yaml
+id: EC-23-1
+pattern: incomplete_session
+full_scores:
+  machines: [[1.00,0.80,0.75],[0.80,0.75,0.65],[0.75,0.65,0.60],[0.65,0.60,0.45],[0.60,0.45,0.40]]
+  non_machines: [[0.80,0.75,0.65],[0.75,0.65,0.45],[0.65,0.45,0.40],[0.45,0.40,0.30],[0.40,0.30,0.25]]
+observed_m2: "first two scores only"
+policies:
+  - {id: P0, rule: missing_as_zero, FA: 0, FR: 3, manual: 1}
+  - {id: P1, rule: require_k=2, FA: 0, FR: 0, manual: 4}
+  - {id: P2, rule: impute_mu_m=0.75, FA: 1, FR: 0, manual: 2}
+count_rule: ">=2 scores >=0.70 accept; >=2 scores <=0.50 reject; else review (ch15); zero hits"
+watch: [prefer_P1, calibrate_k_and_mu_from_labeled, never_expose_policy]
+```
+
+## EC-23-2 · timeout tax under P1
+
+```yaml
+id: EC-23-2
+pattern: incomplete_session
+params: {tau: 0.15, pi: 0.1, C_man: 5}
+formula: "Delta = tau * C_man * (1-pi)"
+value: 0.675
+watch: [measure_tau_separately_from_reject_rate, sudden_tau_rise_often_network]
+```
+
+## EC-24-1 · effective sample size
+
+```yaml
+id: EC-24-1
+pattern: round_dependence
+formula: "n_eff = n / (1+(n-1)*rho)"
+table:
+  - {rho: 0.0, n_eff: 3.00, inflation: 1.00}
+  - {rho: 0.2, n_eff: 2.14, inflation: 1.40}
+  - {rho: 0.4, n_eff: 1.67, inflation: 1.80}
+  - {rho: 0.6, n_eff: 1.36, inflation: 2.20}
+  - {rho: 0.8, n_eff: 1.15, inflation: 2.60}
+exact: {rho_2/5: "n_eff = 5/3"}
+watch: [estimate_rho_on_labeled_multiround, report_n_eff]
+```
+
+## EC-24-2 · count-rule FA inflation (illustrative)
+
+```yaml
+id: EC-24-2
+pattern: round_dependence
+model: {p: 0.25, n: 3, rho: 0.4, rule: ">=2 of 3 high"}
+P_FA_ind: 0.15625   # 10/64
+P_FA_dep_approx: 0.21
+relative: "+34%"
+watch: [directional_message_robust, keep_monotone_thresholds, widen_review_when_rho_high]
+```

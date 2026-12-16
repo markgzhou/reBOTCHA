@@ -2,7 +2,7 @@
 
 > 让每个客户端都跑完整的三轮 + 蜜罐 + 复核路径梯队，等于每会话一笔固定成本。一个带校准升级带的廉价探针，让机器保持低成本，同时仍把模糊和可疑的客户端送入完整梯队。
 
-[← 上一章：陷阱令牌设计](21-trap-token-design.md) · [返回总览](../README.md) · [English](../en/22-escalation-ladder-expected-cost.md)
+[← 上一章：陷阱令牌设计](21-trap-token-design.md) · [返回总览](../README.md) · [English](../en/22-escalation-ladder-expected-cost.md) · [下一章：不完整会话策略 →](23-incomplete-session-policies.md)
 
 ---
 
@@ -86,4 +86,4 @@ E(θ) = c1 + (π·e_r(θ) + (1 − π)·e_m(θ))·c2
 - 混合模型 `E = c1 + (π·e_r + (1−π)·e_m)·c2`：C1 较平铺省 41%（3.52 vs 6.00）；`e_m > e_r` 的探针（C2）只省 7% 且向机器征税。
 - 探针阶段决策是单轮的；不承诺绝对安全。
 
-[← 上一章：陷阱令牌设计](21-trap-token-design.md) · [返回总览](../README.md) · [English](../en/22-escalation-ladder-expected-cost.md)
+[← 上一章：陷阱令牌设计](21-trap-token-design.md) · [返回总览](../README.md) · [English](../en/22-escalation-ladder-expected-cost.md) · [下一章：不完整会话策略 →](23-incomplete-session-policies.md)

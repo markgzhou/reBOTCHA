@@ -2,7 +2,7 @@
 
 > Running the full three-round + honeypot + review-path tier on every client is a fixed cost per session. A cheap probe with a calibrated escalation band keeps machines cheap while still forcing ambiguous and suspicious clients into the full tier.
 
-[← Previous: Trap-token design](21-trap-token-design.md) · [Back to overview](../README.md) · [中文](../cn/22-escalation-ladder-expected-cost.md)
+[← Previous: Trap-token design](21-trap-token-design.md) · [Back to overview](../README.md) · [中文](../cn/22-escalation-ladder-expected-cost.md) · [Next: Incomplete-session policies →](23-incomplete-session-policies.md)
 
 ---
 
@@ -86,4 +86,4 @@ Reading: C1 is healthy — relays escalate more than machines (`e_r > e_m`) and 
 - Mix model `E = c1 + (π·e_r + (1−π)·e_m)·c2`: C1 saves 41% over flat (3.52 vs 6.00); a probe with `e_m > e_r` (C2) saves only 7% and taxes machines.
 - Probe-stage decisions are single-round; no absolute-security claim.
 
-[← Previous: Trap-token design](21-trap-token-design.md) · [Back to overview](../README.md) · [中文](../cn/22-escalation-ladder-expected-cost.md)
+[← Previous: Trap-token design](21-trap-token-design.md) · [Back to overview](../README.md) · [中文](../cn/22-escalation-ladder-expected-cost.md) · [Next: Incomplete-session policies →](23-incomplete-session-policies.md)

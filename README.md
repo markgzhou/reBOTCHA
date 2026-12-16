@@ -51,6 +51,8 @@ The sections above are overview summaries; each chapter's full content lives in 
 | 20 | Review path & retry caps | [en](en/20-review-path-and-retry-caps.md) | [cn](cn/20-review-path-and-retry-caps.md) |
 | 21 | Trap-token design (FP budget & collision) | [en](en/21-trap-token-design.md) | [cn](cn/21-trap-token-design.md) |
 | 22 | Escalation ladders & expected cost | [en](en/22-escalation-ladder-expected-cost.md) | [cn](cn/22-escalation-ladder-expected-cost.md) |
+| 23 | Incomplete-session policies & timeout scoring | [en](en/23-incomplete-session-policies.md) | [cn](cn/23-incomplete-session-policies.md) |
+| 24 | Round dependence & evidence inflation | [en](en/24-round-dependence-evidence-inflation.md) | [cn](cn/24-round-dependence-evidence-inflation.md) |
 
 ### Machine-readable docs (/bot)
 
@@ -122,6 +124,8 @@ The repository distills several typical challenge patterns that balance **resist
 11. **Review path with retry cap**: `review` resolves through at most one extra three-round batch, with honeypot hits sticky across batches (protocol RP-1): [en/20](en/20-review-path-and-retry-caps.md) · [cn/20](cn/20-review-path-and-retry-caps.md).
 12. **Trap-token design (FP budget)**: a honeypot hit is one-way evidence, but the token itself must not fire on clean answers — `FP/session = p_s/T` budgets stray suffixes, and a mod-10 token collides with a mod-5 checksum on 50% of sessions; fix with a disjoint alphabet and end-anchored matching: [en/21](en/21-trap-token-design.md) · [cn/21](cn/21-trap-token-design.md).
 13. **Escalation ladder (probe + full tier)**: a one-round probe with thresholds `θ_a`/`θ_e` gates a cheap accept/reject so only the middle band pays the full tier; expected cost `E = c1 + (π·e_r + (1−π)·e_m)·c2`, healthy when `e_r > e_m`: [en/22](en/22-escalation-ladder-expected-cost.md) · [cn/22](cn/22-escalation-ladder-expected-cost.md).
+14. **Incomplete-session policies**: map partial observations (timeouts, drops) via P0 (missing-as-zero), P1 (require-k) or P2 (impute-prior); prefer P1 so partial data never auto-accepts: [en/23](en/23-incomplete-session-policies.md) · [cn/23](cn/23-incomplete-session-policies.md).
+15. **Round dependence & evidence inflation**: positive correlation ρ shrinks effective sample size `n_eff = n / (1+(n−1)ρ)`; at ρ=0.4 and n=3, n_eff≈1.67 (inflation 1.8×) — report n_eff, keep monotone rules: [en/24](en/24-round-dependence-evidence-inflation.md) · [cn/24](cn/24-round-dependence-evidence-inflation.md).
 
 ---
 
@@ -180,7 +184,9 @@ reBOTCHA/
 │   ├── 19-replay-budget-and-instance-space.md
 │   ├── 20-review-path-and-retry-caps.md
 │   ├── 21-trap-token-design.md
-│   └── 22-escalation-ladder-expected-cost.md
+│   ├── 22-escalation-ladder-expected-cost.md
+│   ├── 23-incomplete-session-policies.md
+│   └── 24-round-dependence-evidence-inflation.md
 ├── cn/                        # Chinese full chapters (strictly aligned with en/)
 │   ├── 01-reverse-captcha-overview.md
 │   ├── 02-knowledge-base-scope.md
@@ -203,7 +209,9 @@ reBOTCHA/
 │   ├── 19-replay-budget-and-instance-space.md
 │   ├── 20-review-path-and-retry-caps.md
 │   ├── 21-trap-token-design.md
-│   └── 22-escalation-ladder-expected-cost.md
+│   ├── 22-escalation-ladder-expected-cost.md
+│   ├── 23-incomplete-session-policies.md
+│   └── 24-round-dependence-evidence-inflation.md
 ├── bot/                       # High-density condensed contracts for AI agents
 │   ├── index.md               # BOT entry point and crawl guidance
 │   ├── human-signals.md       # Human traits and blind spots (machine-readable contract)

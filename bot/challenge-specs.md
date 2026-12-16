@@ -183,3 +183,27 @@ cases: [EC-22-1, EC-22-2]
 - Never leak the internal safety/risk state as a public signal (see `../en/07-security-and-failure-modes.md`).
 
 See also: [index](index.md) · [detector-playbook](detector-playbook.md) · [experiment-cases](experiment-cases.md)
+
+## P14 — Incomplete-session policies
+
+```yaml
+pattern: incomplete_session
+policies:
+  P0: {name: missing_as_zero, rule: "treat missing scores as 0", effect: "high FR on flaky networks"}
+  P1: {name: require_k, rule: "if >=k valid scores then aggregate observed only else manual", recommended: true}
+  P2: {name: impute_prior, rule: "replace missing by mu_m then aggregate", effect: "optimistic, FA risk if prior high"}
+timeout_tax: "Delta = tau * C_man * (1-pi) under P1"
+constraints: [prefer_P1_no_auto_accept_on_partial, measure_tau_on_machine_traffic, compose_with_ladder_ch22]
+cases: [EC-23-1, EC-23-2]
+```
+
+## P15 — Round dependence (evidence inflation)
+
+```yaml
+pattern: round_dependence
+formula: "n_eff = n / (1 + (n-1)*rho)"
+table_key: {rho_0.4_n_3: {n_eff: 1.67, inflation: 1.8}}
+impact: "positive rho inflates FA of count rules under exchangeable-Bernoulli (illustrative +34% at p=0.25, rho=0.4)"
+rules: [measure_rho_on_labeled_multiround, report_n_eff_not_raw_n, prefer_monotone_aggregators, high_rho_increase_semantic_distance]
+cases: [EC-24-1, EC-24-2]
+```

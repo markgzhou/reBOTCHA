@@ -179,5 +179,24 @@ def check_structure():
             txt = open(f'{lang}/{f}', encoding='utf-8').read()
             assert f'../{other}/{f}' in txt, f'{lang}/{f} lacks link to {other} mirror'
 
+
+def check_numbers_iter9():
+    """Added iter #9 (grok-4): ch23 incomplete-session policies, ch24 round dependence."""
+    # EC-23-2 timeout tax
+    tau, pi, C_man = F(15, 100), F(1, 10), 5
+    Delta = tau * C_man * (1 - pi)
+    assert Delta == F(675, 1000) or abs(float(Delta) - 0.675) < 1e-12
+    # EC-24-1 n_eff
+    def neff(n, rho):
+        return F(n) / (1 + (n - 1) * F(str(rho)))
+    assert neff(3, 0) == 3
+    assert neff(3, F(2, 5)) == F(5, 3)          # rho=0.4 -> 5/3
+    assert abs(float(neff(3, 0.4)) - 1.666666) < 1e-5
+    assert abs(float(3 / neff(3, 0.4)) - 1.8) < 1e-9
+    # EC-24-2 independent FA
+    p = F(1, 4)
+    p_fa_ind = 3 * p**2 * (1 - p) + p**3
+    assert p_fa_ind == F(10, 64) and float(p_fa_ind) == 0.15625
+
 if __name__ == '__main__':
-    check_numbers(); check_numbers_iter7(); check_numbers_iter8(); check_structure(); check_case_index(); print('ALL PASS')
+    check_numbers(); check_numbers_iter7(); check_numbers_iter8(); check_numbers_iter9(); check_structure(); check_case_index(); print('ALL PASS')
