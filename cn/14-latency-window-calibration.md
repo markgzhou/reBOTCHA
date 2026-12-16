@@ -2,7 +2,7 @@
 
 > `response_time` 信号需要按场景标定的区间；「慢」本身绝不能单独否决一个机器。
 
-[← 上一章：RBCP 完整算例](13-rbcp-worked-example.md) · [返回总览](../README.md) · [English](../en/14-latency-window-calibration.md)
+[← 上一章：RBCP 完整算例](13-rbcp-worked-example.md) · [返回总览](../README.md) · [English](../en/14-latency-window-calibration.md) · [下一章：三轮证据聚合 →](15-three-round-evidence-aggregation.md)
 
 ---
 
@@ -58,4 +58,4 @@ time_signal(t) = 1                          若 t <= T1
 - 时间是有界软信号：最大惩罚等于其权重（0.2）。
 - 与打分手册、第 11 章保持单一事实源；挑战一变就重新标定。
 
-[← 上一章：RBCP 完整算例](13-rbcp-worked-example.md) · [返回总览](../README.md) · [English](../en/14-latency-window-calibration.md)
+[← 上一章：RBCP 完整算例](13-rbcp-worked-example.md) · [返回总览](../README.md) · [English](../en/14-latency-window-calibration.md) · [下一章：三轮证据聚合 →](15-three-round-evidence-aggregation.md)

@@ -16,6 +16,7 @@
 | EC-13-1 | 13 | RBCP worked fixture (PASS) | exact single-line match |
 | EC-13-2 | 13 | RBCP look-alike variants | FAIL classification |
 | EC-14-1 | 14 | latency calibration replay | exact signal, score & decision |
+| EC-15-1 | 15 | three-round evidence aggregation | exact median & decision |
 
 ## EC-09-1 · three-turn rule reuse
 
@@ -160,6 +161,24 @@ combined:   # weights 0.4/0.25/0.2/0.15, thresholds 0.75/0.5
   - {id: L2, validation: 1, format: 1, session: 1, t: 30.0, score: 0.80, decision: accept}
   - {id: L3, validation: 0, format: 0, session: 0, t: 30.0, score: 0.00, decision: reject}
 watch: [boundary_handling, time_alone_never_rejects, recalibrate_per_challenge]
+```
+
+## EC-15-1 · three-round evidence aggregation
+
+```yaml
+id: EC-15-1
+pattern: repeated_rounds
+round_count: 3
+rules:
+  reject: "median < 0.50 or count(score < 0.50) >= 2"
+  accept: "median >= 0.75 and count(score >= 0.75) >= 2"
+  otherwise: review
+fixtures:
+  - {id: A3, scores: [0.85, 0.70, 0.80], median: 0.80, below_050: 0, below_075: 1, decision: accept}
+  - {id: R2, scores: [0.40, 0.30, 0.20], median: 0.30, below_050: 3, below_075: 3, decision: reject}
+  - {id: M1, scores: [0.70, 0.65, 0.45], median: 0.65, below_050: 1, below_075: 3, decision: review}
+  - {id: M2, scores: [0.80, 0.40, 0.70], median: 0.70, below_050: 1, below_075: 2, decision: review}
+watch: [median_not_average, at_least_two_accept_rounds, no_more_than_one_low_accept_round]
 ```
 
 See also: [index](index.md) · [challenge-specs](challenge-specs.md) · [detector-playbook](detector-playbook.md)

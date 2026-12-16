@@ -2,7 +2,7 @@
 
 > The `response_time` signal needs a scenario-calibrated window; "slow" alone must never reject a machine.
 
-[← Previous: RBCP worked example](13-rbcp-worked-example.md) · [Back to overview](../README.md) · [中文](../cn/14-latency-window-calibration.md)
+[← Previous: RBCP worked example](13-rbcp-worked-example.md) · [Back to overview](../README.md) · [中文](../cn/14-latency-window-calibration.md) · [Next: Three-round evidence aggregation →](15-three-round-evidence-aggregation.md)
 
 ---
 
@@ -58,4 +58,4 @@ time_signal(t) = 1                          if t <= T1
 - Time is a bounded soft signal: its maximum penalty equals its weight (0.2).
 - Same single source of truth as the playbook and chapter 11; recalibrate whenever the challenge changes.
 
-[← Previous: RBCP worked example](13-rbcp-worked-example.md) · [Back to overview](../README.md) · [中文](../cn/14-latency-window-calibration.md)
+[← Previous: RBCP worked example](13-rbcp-worked-example.md) · [Back to overview](../README.md) · [中文](../cn/14-latency-window-calibration.md) · [Next: Three-round evidence aggregation →](15-three-round-evidence-aggregation.md)

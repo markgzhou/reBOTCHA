@@ -43,6 +43,7 @@ The sections above are overview summaries; each chapter's full content lives in 
 | 12 | Challenge non-transferability | [en](en/12-challenge-non-transferability.md) | [cn](cn/12-challenge-non-transferability.md) |
 | 13 | RBCP worked example | [en](en/13-rbcp-worked-example.md) | [cn](cn/13-rbcp-worked-example.md) |
 | 14 | Latency window calibration | [en](en/14-latency-window-calibration.md) | [cn](cn/14-latency-window-calibration.md) |
+| 15 | Three-round evidence aggregation | [en](en/15-three-round-evidence-aggregation.md) | [cn](cn/15-three-round-evidence-aggregation.md) |
 
 ### Machine-readable docs (/bot)
 
@@ -107,6 +108,7 @@ The repository distills several typical challenge patterns that balance **resist
 4. **Combined timing and format constraints**: fold response-time windows and strict output format into a combined evaluation, avoiding reliance on a single metric. Calibrate the latency window from a trusted machine baseline: [en/14](en/14-latency-window-calibration.md) · [cn/14](cn/14-latency-window-calibration.md).
 5. **Multi-turn rule reuse / silent mutation**: bind a rule across turns (and mutate it silently), testing cross-turn memory and drift resistance.
 6. **Session-bound accumulation (anti-relay)**: bind the expected answer to server-side session state so a single-turn relay to an external LLM cannot reproduce it (raises transfer cost, not cryptographic security).
+7. **Three-round evidence aggregation**: require repeated acceptance evidence while routing ambiguous middle scores to review and rejecting only sustained failure.
 
 ---
 
@@ -157,7 +159,8 @@ reBOTCHA/
 │   ├── 11-detector-prompt-templates.md
 │   ├── 12-challenge-non-transferability.md
 │   ├── 13-rbcp-worked-example.md
-│   └── 14-latency-window-calibration.md
+│   ├── 14-latency-window-calibration.md
+│   └── 15-three-round-evidence-aggregation.md
 ├── cn/                        # Chinese full chapters (strictly aligned with en/)
 │   ├── 01-reverse-captcha-overview.md
 │   ├── 02-knowledge-base-scope.md
@@ -172,7 +175,8 @@ reBOTCHA/
 │   ├── 11-detector-prompt-templates.md
 │   ├── 12-challenge-non-transferability.md
 │   ├── 13-rbcp-worked-example.md
-│   └── 14-latency-window-calibration.md
+│   ├── 14-latency-window-calibration.md
+│   └── 15-three-round-evidence-aggregation.md
 ├── bot/                       # High-density condensed contracts for AI agents
 │   ├── index.md               # BOT entry point and crawl guidance
 │   ├── human-signals.md       # Human traits and blind spots (machine-readable contract)

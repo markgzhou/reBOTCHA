@@ -19,7 +19,7 @@ High-density contract files describing (a) human behavioral/cognitive traits to 
 
 - Treat each file as a standalone contract; no cross-file state is required to parse one file.
 - Prefer structured blocks, tables, and key: value lines over narrative sentences.
-- Chapter numbering maps to the human docs: `en/` and `cn/` `01`–`14`.
+- Chapter numbering maps to the human docs: `en/` and `cn/` `01`–`15`.
 
 ## 4. Reading order
 
@@ -34,7 +34,7 @@ High-density contract files describing (a) human behavioral/cognitive traits to 
 | --- | --- |
 | `human-signals.md` | 03 |
 | `challenge-specs.md` | 04, 05, 09, 12, 13 |
-| `detector-playbook.md` | 06, 11, 14 |
-| `experiment-cases.md` | 09, 10, 11, 12, 13, 14 |
+| `detector-playbook.md` | 06, 11, 14, 15 |
+| `experiment-cases.md` | 09, 10, 11, 12, 13, 14, 15 |
 
 See also: [README](../README.md) · [English docs](../en/) · [中文文档](../cn/)

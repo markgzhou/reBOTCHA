@@ -38,6 +38,18 @@ decision:
   tunable: true   # weights/thresholds must be scenario-adjustable
 ```
 
+## 3.1 Three-round aggregation
+
+```yaml
+aggregation:
+  round_count: 3
+  median: sorted_round_scores[1]
+  reject: "median < 0.50 or count(score < 0.50) >= 2"
+  accept: "median >= 0.75 and count(score >= 0.75) >= 2"
+  otherwise: review
+  fixture: EC-15-1
+```
+
 ## 4. Generation recipe
 
 1. Load `human-signals.md` → derive penalty signals.
@@ -45,7 +57,7 @@ decision:
 3. Calibrate the `response_time` window from a trusted machine baseline (see `../en/14-latency-window-calibration.md`).
 4. Emit a scoring function over the dimensions above.
 5. Emit an experiment record per `../en/08-field-notes-and-experiments.md`.
-6. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*, EC-13-*, EC-14-*).
+6. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*, EC-13-*, EC-14-*, EC-15-*).
 7. Optionally start from the reusable prompt template (see `../en/11-detector-prompt-templates.md`).
 
 ## 5. Guardrails

@@ -12,6 +12,7 @@
 | P4 | Low-latency + format-locked constraint | high | cannot reason long | on-format within window |
 | P5 | Multi-turn rule reuse / silent mutation | high | cross-turn memory | per-round exact match |
 | P6 | Session-bound accumulation (anti-relay) | high | needs session state | per-round exact match |
+| P7 | Three-round evidence aggregation | medium | reject transient/noisy binary calls | median + two-of-three rule |
 
 ## P1 — Multi-hop mapping + check digit
 
@@ -67,6 +68,18 @@ binding: server_side_accumulator   # initialized turn 1, not re-sent
 anti: single_turn_relay
 verdict: per_round_exact
 cases: [EC-12-1]   # see experiment-cases.md
+```
+
+## P7 — Three-round evidence aggregation
+
+```yaml
+pattern: repeated_rounds
+round_count: 3
+accept: "median >= 0.75 and at least 2 rounds >= 0.75"
+reject: "median < 0.50 or at least 2 rounds < 0.50"
+otherwise: review
+cases: [EC-15-1]
+note: aggregation is conservative and not a cryptographic/authentication guarantee
 ```
 
 ## Validation contract
