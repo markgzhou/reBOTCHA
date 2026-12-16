@@ -163,8 +163,14 @@ def check_case_index():
 
 def check_structure():
     root = '.'
-    en = sorted(f for f in os.listdir('en') if f.endswith('.md')); cn = sorted(f for f in os.listdir('cn') if f.endswith('.md'))
+    # chapter mirror check applies to numbered chapters; README.md is a language entry, not a chapter
+    is_chapter = lambda f: f.endswith('.md') and f[:2].isdigit()
+    en = sorted(f for f in os.listdir('en') if is_chapter(f)); cn = sorted(f for f in os.listdir('cn') if is_chapter(f))
     assert en == cn, f'en/cn file mismatch: {set(en) ^ set(cn)}'
+    # language entry cross-links (added with cn/README.md): root README (EN) <-> cn/README.md (CN)
+    assert os.path.exists('cn/README.md'), 'missing cn/README.md language entry'
+    assert 'cn/README.md' in open('README.md', encoding='utf-8').read(), 'root README lacks CN language link'
+    assert '../README.md' in open('cn/README.md', encoding='utf-8').read(), 'cn/README.md lacks EN language link'
     bad = []
     for d in ['.', 'en', 'cn', 'bot', 'prompts']:
         for f in os.listdir(d):

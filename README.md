@@ -1,5 +1,7 @@
 # reBOTCHA
 
+**English** | [简体中文](cn/README.md)
+
 > **Reverse CAPTCHA Knowledge Base**: Principles, human behavioral signals, and challenge patterns for machine-to-machine verification.
 
 `reBOTCHA` explores an inverse question: **when the client is an AI or an automation program, how do you tell "this is a machine" and filter out humans (or rigid scripts)?**
@@ -188,6 +190,7 @@ reBOTCHA/
 │   ├── 23-incomplete-session-policies.md
 │   └── 24-round-dependence-evidence-inflation.md
 ├── cn/                        # Chinese full chapters (strictly aligned with en/)
+│   ├── README.md              # Chinese main entry (mirrors root README)
 │   ├── 01-reverse-captcha-overview.md
 │   ├── 02-knowledge-base-scope.md
 │   ├── 03-human-signals-and-limits.md
