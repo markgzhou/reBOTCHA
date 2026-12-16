@@ -18,6 +18,7 @@
 | EC-14-1 | 14 | latency calibration replay | exact signal, score & decision |
 | EC-15-1 | 15 | three-round evidence aggregation | exact median & decision |
 | EC-16-1 | 16 | relay honeypot replay | computed-token hit, score & decision |
+| EC-17-1 | 17 | threshold sensitivity sweep | exact FA/FR & cost-minimizing θ |
 
 ## EC-09-1 · three-turn rule reuse
 
@@ -207,6 +208,26 @@ fixtures:
   - {id: H4, subject: slow_clean_human, output: "537", t: 45.0, validation: 1, format: 1, score: 0.80, decision: accept}
 watch: [one_way_evidence, paste_only_not_relay, slowness_independent_of_trap, never_expose_trap_state]
 note: soft variant zeroes validation only -> H2 max 0.60 review; hit score feeds EC-15-1 aggregation
+```
+
+## EC-17-1 · threshold sensitivity sweep
+
+```yaml
+id: EC-17-1
+pattern: threshold_sweep
+weights: {validation_result: 0.4, format_purity: 0.25, response_time: 0.2, session_state: 0.15}   # same source as EC-11-1
+labels:
+  machines: {M1: 1.00, M2: 0.80, M3: 0.75, M4: 0.65, M5: 0.60}
+  non_machines: {N1: 0.80, N2: 0.75, N3: 0.65, N4: 0.45, N5: 0.60}
+sweep:   # accept when score >= theta; FA = non-machine accepted, FR = machine not accepted
+  - {theta: 0.80, FA: 1, FR: 3}
+  - {theta: 0.75, FA: 2, FR: 2}
+  - {theta: 0.65, FA: 3, FR: 1}
+costs:   # pick theta minimizing FA*C_fa + FR*C_fr
+  - {id: A, C_fa: 100, C_fr: 1, pick: 0.80, by_theta: {0.80: 103, 0.75: 202, 0.65: 301}}
+  - {id: B, C_fa: 1, C_fr: 100, pick: 0.65, by_theta: {0.80: 301, 0.75: 202, 0.65: 103}}
+watch: [tradeoff_monotonic, cost_driven_theta, recompute_after_weight_change, use_aggregated_not_single_round_scores]
+note: honeypot hit (ch16) caps a round at 0.35 -> below every listed theta, so it exits the accept band without touching theta
 ```
 
 See also: [index](index.md) · [challenge-specs](challenge-specs.md) · [detector-playbook](detector-playbook.md)

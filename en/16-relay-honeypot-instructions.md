@@ -2,7 +2,7 @@
 
 > A hidden instruction that only an automated language processor would follow can expose an LLM relay — as one-way evidence, never as proof of absence.
 
-[← Previous: Three-round evidence aggregation](15-three-round-evidence-aggregation.md) · [Back to overview](../README.md) · [中文](../cn/16-relay-honeypot-instructions.md)
+[← Previous: Three-round evidence aggregation](15-three-round-evidence-aggregation.md) · [Back to overview](../README.md) · [中文](../cn/16-relay-honeypot-instructions.md) · [Next: Threshold sensitivity →](17-threshold-sensitivity-error-cost.md)
 
 ---
 
@@ -59,4 +59,4 @@ Calculations:
 - A hit zeroes two scoring dimensions (max 0.35 → reject); an accessibility-tuned soft variant caps at 0.60 → review.
 - A miss never proves "no relay"; no absolute-security claim.
 
-[← Previous: Three-round evidence aggregation](15-three-round-evidence-aggregation.md) · [Back to overview](../README.md) · [中文](../cn/16-relay-honeypot-instructions.md)
+[← Previous: Three-round evidence aggregation](15-three-round-evidence-aggregation.md) · [Back to overview](../README.md) · [中文](../cn/16-relay-honeypot-instructions.md) · [Next: Threshold sensitivity →](17-threshold-sensitivity-error-cost.md)

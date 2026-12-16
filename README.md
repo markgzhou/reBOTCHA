@@ -45,6 +45,7 @@ The sections above are overview summaries; each chapter's full content lives in 
 | 14 | Latency window calibration | [en](en/14-latency-window-calibration.md) | [cn](cn/14-latency-window-calibration.md) |
 | 15 | Three-round evidence aggregation | [en](en/15-three-round-evidence-aggregation.md) | [cn](cn/15-three-round-evidence-aggregation.md) |
 | 16 | Relay honeypots & instruction traps | [en](en/16-relay-honeypot-instructions.md) | [cn](cn/16-relay-honeypot-instructions.md) |
+| 17 | Threshold sensitivity & error costs | [en](en/17-threshold-sensitivity-error-cost.md) | [cn](cn/17-threshold-sensitivity-error-cost.md) |
 
 ### Machine-readable docs (/bot)
 
@@ -116,7 +117,7 @@ The repository distills several typical challenge patterns that balance **resist
 
 ## 6. Guiding AI to write its own detector
 
-One core use of this repository is to feed the knowledge from chapters 3–5 to a code-generation model or agent, so it can **generate detection scripts or validation strategies** for a specific scenario (for example, a scoring function over interface latency, format compliance rate, and check-digit hit rate), rather than hand-authoring rigid rules.
+One core use of this repository is to feed the knowledge from chapters 3–5 to a code-generation model or agent, so it can **generate detection scripts or validation strategies** for a specific scenario (for example, a scoring function over interface latency, format compliance rate, and check-digit hit rate), rather than hand-authoring rigid rules. Weights and thresholds are scenario-tunable: choose the accept threshold by trading false-accept against false-reject cost over a labeled fixture set — [en/17](en/17-threshold-sensitivity-error-cost.md) · [cn/17](cn/17-threshold-sensitivity-error-cost.md).
 
 ---
 
@@ -163,7 +164,8 @@ reBOTCHA/
 │   ├── 13-rbcp-worked-example.md
 │   ├── 14-latency-window-calibration.md
 │   ├── 15-three-round-evidence-aggregation.md
-│   └── 16-relay-honeypot-instructions.md
+│   ├── 16-relay-honeypot-instructions.md
+│   └── 17-threshold-sensitivity-error-cost.md
 ├── cn/                        # Chinese full chapters (strictly aligned with en/)
 │   ├── 01-reverse-captcha-overview.md
 │   ├── 02-knowledge-base-scope.md
@@ -180,7 +182,8 @@ reBOTCHA/
 │   ├── 13-rbcp-worked-example.md
 │   ├── 14-latency-window-calibration.md
 │   ├── 15-three-round-evidence-aggregation.md
-│   └── 16-relay-honeypot-instructions.md
+│   ├── 16-relay-honeypot-instructions.md
+│   └── 17-threshold-sensitivity-error-cost.md
 ├── bot/                       # High-density condensed contracts for AI agents
 │   ├── index.md               # BOT entry point and crawl guidance
 │   ├── human-signals.md       # Human traits and blind spots (machine-readable contract)

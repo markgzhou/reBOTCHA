@@ -2,7 +2,7 @@
 
 > 只有自动化语言处理器才会遵循的隐藏指令，可以暴露 LLM 中继——但它是单向证据，绝不能反过来证明「没有中继」。
 
-[← 上一章：三轮证据聚合与争议升降级](15-three-round-evidence-aggregation.md) · [返回总览](../README.md) · [English](../en/16-relay-honeypot-instructions.md)
+[← 上一章：三轮证据聚合与争议升降级](15-three-round-evidence-aggregation.md) · [返回总览](../README.md) · [English](../en/16-relay-honeypot-instructions.md) · [下一章：阈值灵敏度与错误成本不对称 →](17-threshold-sensitivity-error-cost.md)
 
 ---
 
@@ -59,4 +59,4 @@
 - 命中置零两个计分维度（最高 0.35 → 拒绝）；无障碍软变体上限 0.60 → 复核。
 - 未命中绝不证明「无中继」；不作绝对安全承诺。
 
-[← 上一章：三轮证据聚合与争议升降级](15-three-round-evidence-aggregation.md) · [返回总览](../README.md) · [English](../en/16-relay-honeypot-instructions.md)
+[← 上一章：三轮证据聚合与争议升降级](15-three-round-evidence-aggregation.md) · [返回总览](../README.md) · [English](../en/16-relay-honeypot-instructions.md) · [下一章：阈值灵敏度与错误成本不对称 →](17-threshold-sensitivity-error-cost.md)

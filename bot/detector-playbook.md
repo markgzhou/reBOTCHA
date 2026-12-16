@@ -61,6 +61,18 @@ honeypot:
   aggregation: hit_round_score_feeds_ch15_median_and_counts
 ```
 
+## 3.3 Threshold selection (asymmetric error costs)
+
+```yaml
+threshold_selection:
+  principle: minimize FA*C_fa + FR*C_fr over a labeled fixture set   # see ch17 / EC-17-1
+  accept_threshold: tunable   # default 0.75 is a starting point, not a constant
+  false_accept: non_machine_score >= theta
+  false_reject: machine_score < theta
+  fixture: EC-17-1
+  note: apply ch15 median aggregation before theta; honeypot hits (<=0.35) sit below every practical theta
+```
+
 ## 4. Generation recipe
 
 1. Load `human-signals.md` → derive penalty signals.
@@ -68,7 +80,7 @@ honeypot:
 3. Calibrate the `response_time` window from a trusted machine baseline (see `../en/14-latency-window-calibration.md`).
 4. Emit a scoring function over the dimensions above.
 5. Emit an experiment record per `../en/08-field-notes-and-experiments.md`.
-6. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*, EC-13-*, EC-14-*, EC-15-*, EC-16-*).
+6. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*, EC-13-*, EC-14-*, EC-15-*, EC-16-*, EC-17-*).
 7. Optionally start from the reusable prompt template (see `../en/11-detector-prompt-templates.md`).
 
 ## 5. Guardrails
