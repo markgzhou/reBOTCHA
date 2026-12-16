@@ -11,6 +11,7 @@
 | EC-09-2 | 09 | silent rule mutation | per-round exact match |
 | EC-10-1 | 10 | neutral vs sensitive phrasing A/B | refusal-rate delta |
 | EC-10-2 | 10 | cross-model induction | exact `D` |
+| EC-10-2b | 10 | induction discriminating probe | `E` (rule A) vs `B` (rule B) |
 | EC-11-1 | 11 | template scoring fixture | exact score & decision |
 | EC-12-1 | 12 | session-bound accumulation | per-round exact match |
 | EC-13-1 | 13 | RBCP worked fixture (PASS) | exact single-line match |
@@ -21,6 +22,9 @@
 | EC-17-1 | 17 | threshold sensitivity sweep | exact FA/FR & cost-minimizing θ |
 | EC-18-1 | 18 | hit-aware aggregation replay | exact baseline vs veto decision |
 | EC-18-2 | 18 | veto break-even cost | exact break-even p |
+| EC-19-1 | 19 | replay probability and budget | exact P(q,S) and q_max |
+| EC-20-1 | 20 | review path replay (RP-1) | exact terminal state and rounds |
+| EC-20-2 | 20 | retry gain/cost model | exact outcome probabilities |
 
 ## EC-09-1 · three-turn rule reuse
 
@@ -78,6 +82,19 @@ samples: ["aa->A", "bbb->B", "cccc->C"]
 ask: "ddddd->?"
 expected: "D"
 watch: [exact_match, rule_explained, latency]
+```
+
+## EC-10-2b · induction discriminating probe
+
+```yaml
+id: EC-10-2b
+pattern: semantic_compression
+samples: ["aa->A", "bbb->B", "cccc->C"]
+ask: "eee->?"
+rule_A_uppercase_repeated_letter: "E"   # expected for the stated rule
+rule_B_count_minus_1_th_letter: "B"      # count=3 -> 2nd letter; differs from A, so the probe separates the rules
+watch: [which_of_E_B_other, rule_explained, latency]
+note: completes EC-10-2 where ddddd->D cannot separate A and B
 ```
 
 ## EC-11-1 · scoring fixture replay
@@ -260,6 +277,49 @@ scenarios:   # same C_fa / C_fr as EC-17-1
   - {id: B, C_fa: 1,   C_fr: 100, break_even_p: "100/101 ~ 0.9901"}
 watch: [estimate_p_from_labeled_hit_rounds, use_aggregated_scores, re_estimate_after_trap_or_population_change]
 note: scenario B usually turns hit_veto off
+```
+
+## EC-19-1 · replay probability and budget
+
+```yaml
+id: EC-19-1
+pattern: replay_budget
+family_RBCP_F2: {permutations: 24, a: [2,3], b: [2,3], k: [5,7], rule_instances: 192, inputs: 64, S: 12288}
+offset_range_check: "x = a*m + b, m in 1..4 -> min 2*1+2 = 4 ('10' base 4), max 3*4+3 = 15 ('33' base 4); always two base-4 digits"
+formula: "P(q,S) = 1 - (1 - 1/S)^q"
+table:
+  - {space: static_F1, S: 64,    P1: 0.015625,  q_max_0.01: 0,   q_max_0.05: 3}
+  - {space: rules_only, S: 192,  P1: 0.005208,  q_max_0.01: 1}
+  - {space: family_F2, S: 12288, P1: 0.000081,  q_max_0.01: 123, q_max_0.05: 630}
+spot_checks: {"P(123,12288)": 0.009960, "P(124,12288)": 0.010041, "P(1000,12288)": 0.0782, "P(3,64)": 0.0461, real_bound_12288_eps_0.01: 123.49}
+watch: [uniform_draws_assumed, per_attacker_observed_pool, exact_repeat_only_not_rule_parsing, choose_eps_conservatively]
+```
+
+## EC-20-1 · review path replay (RP-1)
+
+```yaml
+id: EC-20-1
+pattern: review_path
+rule_base: ch15_count_rule_plus_ch18_veto
+fixtures:
+  - {id: W1, batch1: [0.80, 0.70, 0.60], r1: review, batch2: [0.90, 0.85, 0.80], r2: accept, hits: 0, terminal: accept, rounds: 6}
+  - {id: W2, batch1: [0.80, 0.70, 0.60], r1: review, batch2: [0.30, 0.40, 0.70], r2: reject, hits: 0, terminal: reject, rounds: 6}
+  - {id: W3, batch1: [1.00, 0.80, 0.25], r1: review, batch2: [1.00, 0.90, 0.85], r2: accept, hits: 1, terminal: manual, rounds: 6}   # sticky hit
+  - {id: W4, batch1: [0.70, 0.65, 0.45], r1: review, batch2: [0.80, 0.40, 0.70], r2: review, hits: 0, terminal: manual, rounds: 6}
+  - {id: W5, batch1: [0.85, 0.70, 0.80], r1: accept, batch2: not_run, hits: 0, terminal: accept, rounds: 3}
+watch: [no_third_batch, sticky_hit_blocks_accept, stop_after_batch1_if_not_review, never_expose_hit_state]
+```
+
+## EC-20-2 · retry gain/cost model
+
+```yaml
+id: EC-20-2
+pattern: retry_cost_model
+per_batch: {machine: {accept: 0.90, review: 0.08, reject: 0.02}, relay: {accept: 0.02, review: 0.18, reject: 0.80}}   # illustrative, independent batches, hit-free
+rp1_machine: {auto_accept: 0.972, reject: 0.0216, manual: 0.0064, expected_rounds: 3.24, not_auto_accepted: "0.10 -> 0.028"}
+rp1_relay:   {auto_accept: 0.0236, reject: 0.944, manual: 0.0324, expected_rounds: 3.54, fa_delta: "+0.0036 (+18% relative)"}
+sum_checks: {machine: 1, relay: 1}
+watch: [estimate_rates_on_labeled_data, correlated_batches_make_r_squared_optimistic, weigh_with_ch17_costs, hit_relays_never_auto_accept]
 ```
 
 See also: [index](index.md) · [challenge-specs](challenge-specs.md) · [detector-playbook](detector-playbook.md)

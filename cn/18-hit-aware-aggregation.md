@@ -2,7 +2,7 @@
 
 > 一次蜜罐命中是单向证据；基线三轮规则仍可能把它平均掉。一个只阻止自动放行的否决机制，可以在不引入新硬判据的前提下补上这一缺口。
 
-[← 上一章：阈值灵敏度与错误成本不对称](17-threshold-sensitivity-error-cost.md) · [返回总览](../README.md) · [English](../en/18-hit-aware-aggregation.md)
+[← 上一章：阈值灵敏度与错误成本不对称](17-threshold-sensitivity-error-cost.md) · [返回总览](../README.md) · [English](../en/18-hit-aware-aggregation.md) · [下一章：重放预算与挑战实例空间 →](19-replay-budget-and-instance-space.md)
 
 ---
 
@@ -74,7 +74,7 @@ result = review   若 base == accept 且 hits >= 1
 
 - **误命中边界**：会服从挑战文本中隐藏指令的合法 LLM 智能体，在这一信号下与中继无法区分。打算放行「服从指令型」智能体的部署，应关闭蜜罐（第 16 章），而不是依赖否决。
 - **未命中 ≠ 不存在**：无命中时否决不发声；单向证据性质不变（第 16 章）。
-- **复核不是裁决**：此处 `review` 仅表示「不要自动放行」；复核路径本身（人工检查、用全新取值追加回合）因部署而异，不在本章范围内。
+- **复核不是裁决**：此处 `review` 仅表示「不要自动放行」；复核路径本身（人工检查、用全新取值追加回合）因部署而异，不在本章范围内。*（第 7 轮更新：[第 20 章](20-review-path-and-retry-caps.md)给出了一个最小默认方案——协议 RP-1，并带有粘性蜜罐命中。）*
 
 ---
 
@@ -85,4 +85,4 @@ result = review   若 base == accept 且 hits >= 1
 - 只有经确认的计算型令牌命中才否决；没有命中的低分不否决。
 - 否决是否划算由 `p > C_fr / (C_fa + C_fr)` 决定；不构成绝对安全承诺。
 
-[← 上一章：阈值灵敏度与错误成本不对称](17-threshold-sensitivity-error-cost.md) · [返回总览](../README.md) · [English](../en/18-hit-aware-aggregation.md)
+[← 上一章：阈值灵敏度与错误成本不对称](17-threshold-sensitivity-error-cost.md) · [返回总览](../README.md) · [English](../en/18-hit-aware-aggregation.md) · [下一章：重放预算与挑战实例空间 →](19-replay-budget-and-instance-space.md)

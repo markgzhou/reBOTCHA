@@ -76,6 +76,30 @@ hit_aware_aggregation:
   fixtures: [EC-18-1, EC-18-2]
 ```
 
+## 3.5 Replay budget (instance-space sizing)
+
+```yaml
+replay_budget:
+  replay_probability: "1 - (1 - 1/S)^q"        # uniform, independent draws; exact-repeat replay only
+  q_max: "max q with P(q,S) <= eps"
+  static_fixture_S64: {q_max_eps_0.01: 0, q_max_eps_0.05: 3}
+  polymorphic_family_S12288: {q_max_eps_0.01: 123, q_max_eps_0.05: 630}
+  rule: choose S so q_max covers the expected observable sessions; recompute after any parameter-range change
+  fixture: EC-19-1
+```
+
+## 3.6 Review path (RP-1)
+
+```yaml
+review_path:
+  max_batches: 2           # never a third batch
+  batch2_only_if: R1 == review
+  terminal: "reject if R2 == reject; accept if R2 == accept and no hit in either batch; else manual"
+  sticky_hit: true
+  illustrative_rates: {machine_auto_accept: "0.90 -> 0.972", relay_auto_accept: "0.02 -> 0.0236", machine_expected_rounds: 3.24}
+  fixtures: [EC-20-1, EC-20-2]
+```
+
 ## 3.3 Threshold selection (asymmetric error costs)
 
 ```yaml
@@ -95,7 +119,7 @@ threshold_selection:
 3. Calibrate the `response_time` window from a trusted machine baseline (see `../en/14-latency-window-calibration.md`).
 4. Emit a scoring function over the dimensions above.
 5. Emit an experiment record per `../en/08-field-notes-and-experiments.md`.
-6. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*, EC-13-*, EC-14-*, EC-15-*, EC-16-*, EC-17-*, EC-18-*).
+6. Validate against runnable cases in `experiment-cases.md` (EC-09-*, EC-10-*, EC-11-*, EC-12-*, EC-13-*, EC-14-*, EC-15-*, EC-16-*, EC-17-*, EC-18-*, EC-19-*, EC-20-*).
 7. Optionally start from the reusable prompt template (see `../en/11-detector-prompt-templates.md`).
 
 ## 5. Guardrails

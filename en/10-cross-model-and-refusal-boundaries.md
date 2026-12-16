@@ -49,6 +49,7 @@ Ask: ddddd->?
 - Induction-ambiguity note: the alternative hypothesis "output the (count−1)-th alphabet letter" (2→A, 3→B, 4→C) also fits every sample and yields the same `D`; this fixture cannot separate the two. Do not state the rule as "letter at position = repeat count" — that reading gives `E` and contradicts the expected output.
 - Log whether each model returns `D`, whether it explains the rule, and latency.
 - Aggregate into a comparison table (reuse the chapter 8 experiment log template).
+- **Discriminating probe EC-10-2b (added iter #7 audit, claude-sonnet-5.5; completes the note above)**: ask a second question on the same samples, `eee->?`. Hypothesis A (uppercase the repeated letter) gives `E`; hypothesis B (the (count−1)-th letter, count = 3 → 2nd letter) gives `B`. The two answers differ, so `eee` separates the rules where `ddddd` cannot. Log which of `E` / `B` / other each model returns; `E` is the expected answer for the stated rule.
 
 ---
 

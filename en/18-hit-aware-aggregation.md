@@ -2,7 +2,7 @@
 
 > One honeypot hit is one-way evidence; the baseline three-round rule can still average it away. A veto that only blocks auto-accept closes that gap without creating a new hard oracle.
 
-[← Previous: Threshold sensitivity](17-threshold-sensitivity-error-cost.md) · [Back to overview](../README.md) · [中文](../cn/18-hit-aware-aggregation.md)
+[← Previous: Threshold sensitivity](17-threshold-sensitivity-error-cost.md) · [Back to overview](../README.md) · [中文](../cn/18-hit-aware-aggregation.md) · [Next: Replay budget and instance space →](19-replay-budget-and-instance-space.md)
 
 ---
 
@@ -74,7 +74,7 @@ veto helps  ⇔  p·C_fa > (1 − p)·C_fr  ⇔  p > C_fr / (C_fa + C_fr)
 
 - **False-hit boundary**: a legitimate LLM-based agent that obeys hidden instructions in the challenge text is indistinguishable from a relay by this signal. Deployments that intend to admit instruction-following agents must disable the honeypot (chapter 16) rather than rely on the veto.
 - **Miss ≠ absence**: with no hit the veto is silent; one-way evidence is unchanged (chapter 16).
-- **Review is not a verdict**: `review` here means "do not auto-accept"; the review path itself (manual check, extra rounds with fresh values) is deployment-specific and out of scope.
+- **Review is not a verdict**: `review` here means "do not auto-accept"; the review path itself (manual check, extra rounds with fresh values) is deployment-specific and out of scope. *(Updated iter #7: [chapter 20](20-review-path-and-retry-caps.md) specifies one minimal default, protocol RP-1, with a sticky honeypot hit.)*
 
 ---
 
@@ -85,4 +85,4 @@ veto helps  ⇔  p·C_fa > (1 − p)·C_fr  ⇔  p > C_fr / (C_fa + C_fr)
 - Only a confirmed computed-token hit vetoes; low scores without a hit do not.
 - Veto worth is decided by `p > C_fr / (C_fa + C_fr)`; no absolute-security claim.
 
-[← Previous: Threshold sensitivity](17-threshold-sensitivity-error-cost.md) · [Back to overview](../README.md) · [中文](../cn/18-hit-aware-aggregation.md)
+[← Previous: Threshold sensitivity](17-threshold-sensitivity-error-cost.md) · [Back to overview](../README.md) · [中文](../cn/18-hit-aware-aggregation.md) · [Next: Replay budget and instance space →](19-replay-budget-and-instance-space.md)

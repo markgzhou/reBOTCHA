@@ -47,6 +47,8 @@ The sections above are overview summaries; each chapter's full content lives in 
 | 16 | Relay honeypots & instruction traps | [en](en/16-relay-honeypot-instructions.md) | [cn](cn/16-relay-honeypot-instructions.md) |
 | 17 | Threshold sensitivity & error costs | [en](en/17-threshold-sensitivity-error-cost.md) | [cn](cn/17-threshold-sensitivity-error-cost.md) |
 | 18 | Hit-aware aggregation (honeypot veto) | [en](en/18-hit-aware-aggregation.md) | [cn](cn/18-hit-aware-aggregation.md) |
+| 19 | Replay budget & instance space | [en](en/19-replay-budget-and-instance-space.md) | [cn](cn/19-replay-budget-and-instance-space.md) |
+| 20 | Review path & retry caps | [en](en/20-review-path-and-retry-caps.md) | [cn](cn/20-review-path-and-retry-caps.md) |
 
 ### Machine-readable docs (/bot)
 
@@ -114,6 +116,8 @@ The repository distills several typical challenge patterns that balance **resist
 7. **Three-round evidence aggregation**: require repeated acceptance evidence while routing ambiguous middle scores to review and rejecting only sustained failure.
 8. **Relay honeypots / instruction traps**: embed a hidden instruction requiring a computed token that only an automated language processor would append; a hit is one-way evidence of an LLM relay, integrated into combined scoring: [en/16](en/16-relay-honeypot-instructions.md) · [cn/16](cn/16-relay-honeypot-instructions.md).
 9. **Hit-aware aggregation (honeypot veto)**: the three-round count rule can outvote a lone honeypot hit; an accept-only veto (`accept → review` on any confirmed hit) closes the gap without a new hard oracle, and its worth is judged by `p > C_fr / (C_fa + C_fr)`: [en/18](en/18-hit-aware-aggregation.md) · [cn/18](cn/18-hit-aware-aggregation.md).
+10. **Replay budget (instance-space sizing)**: exact-repeat replay succeeds with probability `1 − (1 − 1/S)^q`; a static fixture (`S = 64`) has a 1% budget of 0, a polymorphic RBCP family (`S = 12288`) has 123: [en/19](en/19-replay-budget-and-instance-space.md) · [cn/19](cn/19-replay-budget-and-instance-space.md).
+11. **Review path with retry cap**: `review` resolves through at most one extra three-round batch, with honeypot hits sticky across batches (protocol RP-1): [en/20](en/20-review-path-and-retry-caps.md) · [cn/20](cn/20-review-path-and-retry-caps.md).
 
 ---
 
@@ -168,7 +172,9 @@ reBOTCHA/
 │   ├── 15-three-round-evidence-aggregation.md
 │   ├── 16-relay-honeypot-instructions.md
 │   ├── 17-threshold-sensitivity-error-cost.md
-│   └── 18-hit-aware-aggregation.md
+│   ├── 18-hit-aware-aggregation.md
+│   ├── 19-replay-budget-and-instance-space.md
+│   └── 20-review-path-and-retry-caps.md
 ├── cn/                        # Chinese full chapters (strictly aligned with en/)
 │   ├── 01-reverse-captcha-overview.md
 │   ├── 02-knowledge-base-scope.md
@@ -187,7 +193,9 @@ reBOTCHA/
 │   ├── 15-three-round-evidence-aggregation.md
 │   ├── 16-relay-honeypot-instructions.md
 │   ├── 17-threshold-sensitivity-error-cost.md
-│   └── 18-hit-aware-aggregation.md
+│   ├── 18-hit-aware-aggregation.md
+│   ├── 19-replay-budget-and-instance-space.md
+│   └── 20-review-path-and-retry-caps.md
 ├── bot/                       # High-density condensed contracts for AI agents
 │   ├── index.md               # BOT entry point and crawl guidance
 │   ├── human-signals.md       # Human traits and blind spots (machine-readable contract)

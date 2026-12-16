@@ -15,6 +15,8 @@
 | P7 | Three-round evidence aggregation | medium | reject transient/noisy binary calls | median + two-of-three rule |
 | P8 | Relay honeypot / instruction trap | medium | humans never compute hidden tokens | computed-token hit (one-way) |
 | P9 | Hit-aware aggregation (honeypot veto) | medium | per-round behavior switching by a relay | accept capped at review on any hit |
+| P10 | Replay budget / instance-space sizing | high (with large S) | recorded answers useless unless instance repeats | `P(q,S) <= eps` |
+| P11 | Review path with retry cap (RP-1) | medium | at most one extra batch; sticky hit | accept / reject / manual |
 
 ## P1 — Multi-hop mapping + check digit
 
@@ -111,6 +113,35 @@ worth_it: "p > C_fr / (C_fa + C_fr)"   # p = share of veto-affected subjects tha
 cases: [EC-18-1, EC-18-2]
 boundary: instruction-following LLM agents are indistinguishable from relays on this signal -> disable P8 if they must be admitted
 note: low score without a hit never vetoes (EC-18-1 V5); never expose hit/veto state (ch07)
+```
+
+## P10 — Replay budget / instance-space sizing
+
+```yaml
+pattern: replay_budget
+model: "each session draws one instance uniformly and independently from a space of size S"
+replay_probability: "P(q,S) = 1 - (1 - 1/S)^q"      # q = instances recorded by the attacker
+budget: "q_max(eps,S) = max integer q with P(q,S) <= eps"
+family_RBCP_F2: {symbol_permutations: 24, a: [2,3], b: [2,3], checksum_modulus: [5,7], inputs: 64, S: 12288}   # x in [4,15] -> always two base-4 digits
+static_RBCP_F1: {S: 64}
+cases: [EC-19-1]
+scope: exact-repeat replay under uniform draws only   # not rule-parsing solvers, not relays
+levers: [enlarge_S, draw_without_repeats_per_epoch, combine_with_P6_session_binding, keep_draws_uniform]
+note: no absolute-security claim; non-adaptive model
+```
+
+## P11 — Review path with retry cap (RP-1)
+
+```yaml
+pattern: review_path
+batches: {max: 2, rounds_per_batch: 3, third_batch: never}
+flow: "R1 = P9 aggregate; if accept|reject stop; if review run fresh batch 2 -> R2"
+terminal: "reject if R2 == reject; accept if R2 == accept and not sticky_hit; else manual"
+sticky_hit: any_confirmed_honeypot_hit_in_batch_1_or_2   # a clean batch 2 cannot wash out a batch 1 hit
+manual: out_of_band_decision   # design out of scope
+cases: [EC-20-1, EC-20-2]
+tradeoff: "retry lowers false reject, raises false accept; weigh with ch17 C_fa / C_fr"
+note: per-batch outcomes assumed independent in EC-20-2; correlated batches make r*r optimistic
 ```
 
 ## Validation contract
